@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Runs before every push. Refuses any push to main, checks every commit and annotated tag about
+# to be published against .github/never-publish.txt (in case one got in without the commit-msg
+# hook), then runs the fast tests. Stops the push if anything fails.
+
+set -euo pipefail
+
+hooks="$(dirname "$0")"
+zero="0000000000000000000000000000000000000000"
+checked="$(mktemp)"
+trap 'rm -f "$checked"' EXIT
+
+# Git sends one line per ref being pushed
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # main changes only through pull requests the maintainer merges on GitHub. A private
+  # repository on GitHub's free plan can't protect main on the server, so this is the guard.
+  # Keep it after adding a ruleset: it stops the mistake before anything is sent.
+  if [[ "$remote_ref" == "refs/heads/main" ]]; then
+    echo "Blocked: never push to main. Push a branch named for the change instead." >&2
+    exit 1
+  fi
+
+  # A deletion publishes nothing
+  if [[ "$local_sha" == "$zero" ]]; then
+    continue
+  fi
+
+  # The commits the remote doesn't have yet
+  if [[ "$remote_sha" == "$zero" ]]; then
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  # shellcheck disable=SC2086
+  git log --format='%B' $range > "$checked"
+
+  # An annotated tag's own message
+  if [[ "$(git cat-file -t "$local_sha")" == "tag" ]]; then
+    git cat-file -p "$local_sha" >> "$checked"
+  fi
+
+  bash "$hooks/check-text.sh" "$checked" "push of $local_ref"
+done
+
+# Fast tests: change this to your project's quick test command, or remove it
+if [[ -f package.json ]]; then
+  echo "Running the fast tests before pushing..."
+  npm test --silent
+fi

@@ -1,0 +1,28 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check manifests, skills and files
+        run: python3 scripts/check.py
+      - name: Check commit messages for chat links
+        run: |
+          pattern='claude-session *: *https?://|claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}|session_01[0-9a-z]{8,}'
+          found="$(git log --all -i -E --grep="$pattern" --format='%h %s')"
+          if [ -n "$found" ]; then
+            echo "Commits with chat links:"
+            echo "$found"
+            exit 1
+          fi

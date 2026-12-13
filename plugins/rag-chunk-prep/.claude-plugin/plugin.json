@@ -1,0 +1,8 @@
+{
+  "name": "rag-chunk-prep",
+  "version": "0.1.0",
+  "description": "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to Azure Foundry or any RAG index.",
+  "author": {
+    "name": "smitravitz"
+  }
+}

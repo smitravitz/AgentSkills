@@ -1,0 +1,21 @@
+# simple-scripts
+
+## Install
+
+```
+/plugin install simple-scripts --marketplace smitravitz/AgentSkills
+```
+
+Three skills that write code you can read top to bottom:
+
+- **bash-simple** — Bash for Ubuntu that also runs unchanged on macOS
+- **python-simple** — plain top-to-bottom Python
+- **html-simple** — one self-contained HTML page that opens offline, usually to visualize something
+
+## How the shared rules work
+
+`shared/simple-core.md` holds everything the three skills have in common: explaining as you go, readable names, nothing clever, file shape, new-vs-rewrite scope, a pre-flight check and the response format. Each skill's first instruction is to read that file, then apply its own language-specific rules on top. Where they differ, the skill wins.
+
+Edit a shared rule once in `shared/simple-core.md`; edit a language rule in that skill's `SKILL.md`.
+
+After installing, remove the standalone copies of these three skills so only the plugin versions trigger.

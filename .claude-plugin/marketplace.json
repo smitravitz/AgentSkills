@@ -1,0 +1,15 @@
+{
+  "name": "smitravitz-agentskills",
+  "description": "smitravitz's agent skills, versioned as Claude Code plugins.",
+  "owner": { "name": "smitravitz" },
+  "plugins": [
+    { "name": "foss-app-studio", "source": "./plugins/foss-app-studio", "category": "development", "tags": ["foss", "privacy", "tdd", "architecture", "github"] },
+    { "name": "simple-scripts", "source": "./plugins/simple-scripts", "category": "development", "tags": ["bash", "python", "html"] },
+    { "name": "isolate-first-debugging", "source": "./plugins/isolate-first-debugging", "category": "development", "tags": ["debugging"] },
+    { "name": "click", "source": "./plugins/click", "category": "learning", "tags": ["explanations", "mental-models"] },
+    { "name": "flashcard-maker", "source": "./plugins/flashcard-maker", "category": "learning", "tags": ["flashcards", "quiz", "offline"] },
+    { "name": "personalization-instructions", "source": "./plugins/personalization-instructions", "category": "productivity", "tags": ["claude-md", "custom-instructions", "memory"] },
+    { "name": "proof-writer-ai", "source": "./plugins/proof-writer-ai", "category": "research", "tags": ["math", "proofs"] },
+    { "name": "rag-chunk-prep", "source": "./plugins/rag-chunk-prep", "category": "data", "tags": ["rag", "chunking", "retrieval"] }
+  ]
+}

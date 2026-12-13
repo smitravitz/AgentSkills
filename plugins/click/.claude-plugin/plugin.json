@@ -1,0 +1,8 @@
+{
+  "name": "click",
+  "version": "0.1.0",
+  "description": "Make a technical concept click without dumbing it down: core mental model, real terminology, a minimal trace. Use /click (re-explain last answer's concept) or /click TOPIC, or when the user asks for intuition or a mental model.",
+  "author": {
+    "name": "smitravitz"
+  }
+}

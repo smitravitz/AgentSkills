@@ -1,0 +1,15 @@
+{
+  "name": "simple-scripts",
+  "version": "0.2.0",
+  "description": "Bash, Python and offline HTML written to be simple to read: plain top-to-bottom flow, readable names, nothing clever, explained inline. Shared rules live in one file that every skill loads.",
+  "author": {
+    "name": "smitravitz"
+  },
+  "keywords": [
+    "bash",
+    "python",
+    "html",
+    "readable",
+    "simple"
+  ]
+}
