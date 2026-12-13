@@ -217,18 +217,17 @@ and "History".
 - Show that every test fails when its rule is broken (break it, watch it go red, restore).
 
 ## Repository and agent files
-Agents build and maintain these apps, so the repository keeps them inside the task. Files that
-steer agents or automation take permissions away; they never act (privacy-first-foss section 7).
-- `AGENTS.md`: commands, layout, never-publish rules, and an "Agent scope" section listing what an
-  agent must not touch unless the task is about it (dependencies, network access, workflows, hooks,
-  agent files, `privacy.toml`, licence records; no pull requests, issues, releases or tags; nothing
-  outside the folder). `CLAUDE.md` is the one line `@AGENTS.md`.
-- `.claude/settings.json`: `attribution.sessionUrl: false` and deny rules only. No hooks, allow
-  rules, MCP servers or other agents' config files.
-- `.githooks/` (commit-msg, and a pre-push that refuses main), turned on with
-  `bash .githooks/setup.sh EMAIL` so it never stops to ask.
-- Workflows read-only by default, actions pinned to a commit SHA, no AI agent actions, no
-  `pull_request_target`. `.npmrc` sets `ignore-scripts=true`.
+Agents build and maintain these apps, so the repository keeps them inside the task. Load
+`foss-app-studio:privacy-first-foss` (section 7 and its `references/agent-scope.md`) and
+`foss-app-studio:github-best-practices` for the agent files, hooks, workflows and their tests.
+On top of those, this app needs:
+- an "Agent scope" section in `AGENTS.md` that also fences off `privacy.toml` and the licence
+  records (`third-party.json`, `THIRD_PARTY.md`, `LICENSES/`);
+- `.githooks/` turned on with `bash .githooks/setup.sh EMAIL`, so setup never stops to ask;
+- `.npmrc` with `ignore-scripts=true`, since the test tooling comes from npm.
+If those skills aren't installed, keep agent files to deny rules only (`AGENTS.md`, a one-line
+`CLAUDE.md` of `@AGENTS.md`, and a `.claude/settings.json` with `attribution.sessionUrl: false`
+and deny rules), and keep workflows read-only with actions pinned to a commit SHA.
 
 ## Feel
 - No late arrivals: nothing on screen changes after it first appears unless the player caused it.
