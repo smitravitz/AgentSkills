@@ -1,6 +1,6 @@
 ---
 name: github-best-practices
-description: Beginner-proof GitHub workflow for solo publishers working with AI agents. Gives simple, click-by-click steps for where GitHub settings live, protecting main with rulesets, setting up versioned git hooks, writing agent helper files (AGENTS.md, CLAUDE.md, .claude/settings.json), keeping secrets in protected environments, hardening GitHub Actions, planning tests and CI, and using short-lived branches and release tags. Use this whenever the user sets up or audits a repository, asks where a GitHub setting is, adds CI or tests, plans branches or a release, lets an agent commit or push, worries about leaked secrets or chat links, or says they're new to publishing on GitHub, even if they never say "best practices".
+description: Beginner-proof GitHub workflow for solo publishers working with AI agents. Gives simple, click-by-click steps for where GitHub settings live, protecting main with rulesets, setting up versioned git hooks, writing agent helper files (AGENTS.md, tool adapters, deny-only permission settings), keeping secrets in protected environments, hardening GitHub Actions, planning tests and CI, and using short-lived branches and release tags. Use this whenever the user sets up or audits a repository, asks where a GitHub setting is, adds CI or tests, plans branches or a release, lets an agent commit or push, worries about leaked secrets or chat links, or says they're new to publishing on GitHub, even if they never say "best practices".
 ---
 
 # GitHub best practices for new publishers
@@ -22,7 +22,7 @@ Before recommending anything, look. Guessing what someone has set up leads to ad
    ```
    It checks hooks, agent files, workflow permissions, unpinned actions, secrets outside environments, risky triggers, key-like files in history, and commit and annotated tag messages against the never-publish list (the repository's, or this skill's if it has none). It changes nothing.
 2. If `gh` is signed in, it also reads the ruleset on the default branch and the repository's environments. If those calls fail, ask the user to check the pages listed in `references/settings-map.md` instead of assuming.
-3. Read the repository's own agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`) before acting. A repository's rules beat this skill's defaults.
+3. Read the repository's own agent files (`AGENTS.md` and any tool-specific adapter or settings) before acting. A repository's rules beat this skill's defaults.
 
 Report findings ranked by what could leak or break first, then what slows them down, then polish.
 
@@ -41,7 +41,7 @@ main (always releasable, protected)
 ```
 
 - **One change per branch, merged within a day or two.** Short branches rarely conflict and are easy to review. If a change is big, split it into several small branches that each leave main working.
-- **Name the branch for the change, not the tool.** `fix-place-on-kill`, not `claude/patch-3`.
+- **Name the branch for the change, not the tool.** `fix-place-on-kill`, not `agent/patch-3`.
 - **Never commit to main directly.** The ruleset should make this impossible, not merely discouraged. A private repository on GitHub Free gets no rulesets, so there the pre-push hook's main guard is the only stop: say so, and add the ruleset when the repository goes public.
 - **Tag only commits whose checks passed on main.** Look at the commit's checks first; a tag starts a release that users will install.
 
@@ -52,8 +52,8 @@ main (always releasable, protected)
 | Block pushes to main, require CI | Ruleset on the default branch | GitHub enforces it for everyone, agents included |
 | Signing keys, store tokens | Environment secrets (`release`) limited to `v*` tags | Repository secrets are readable by any workflow on any branch |
 | Stop bad commits locally | `.githooks/` + `git config core.hooksPath .githooks` | Fast feedback before anything leaves the machine |
-| Stop an agent's dangerous commands | `.claude/settings.json` deny rules only (no hooks, allow rules or MCP servers) | Enforced by the agent harness; a hook would act on its own instead |
-| Tell agents how the project works, and what they must not touch | `AGENTS.md`, with `CLAUDE.md` = `@AGENTS.md` | One source every agent reads; the import always loads |
+| Stop an agent's dangerous commands | Each agent tool's permission settings, deny rules only (no hooks, allow rules or MCP servers) | Enforced by the agent tool; a hook would act on its own instead |
+| Tell agents how the project works, and what they must not touch | `AGENTS.md`, plus a one-line adapter only for a tool that doesn't read it (e.g. Claude Code's `CLAUDE.md` = `@AGENTS.md`) | One source every agent reads |
 | Hold agent files and workflows to those rules | An agent-scope test in the fast tests (see `privacy-first-foss` section 7) | Runs for every contributor in the pre-push hook and CI |
 | Catch what slipped through | A scheduled CI workflow | Hooks can be skipped; CI on GitHub can't |
 
@@ -69,7 +69,7 @@ Pick the reference that matches the task and follow it. Each is self-contained.
 | Branch naming, keeping branches short, stacking, hotfixes, tags and versions | `references/branching.md` |
 | What to test, where each check runs (hook, PR, release), required checks, flaky tests | `references/testing-ci.md` |
 | Workflow permissions, pinning actions, environments, injection, secrets in logs | `references/actions-security.md` |
-| Git hooks, AGENTS.md / CLAUDE.md, agent permissions, letting agents push safely | `references/agents.md` |
+| Git hooks, AGENTS.md and tool adapters, agent permissions, letting agents push safely | `references/agents.md` |
 | Where this guidance comes from, and other skills worth installing | `references/sources.md` |
 | Chat links or other never-publish text already in commit or tag messages | Hand the user `scripts/scrub_messages.sh OWNER/REPO` to run in their own terminal (it rewrites history and force-pushes, so never run it yourself) |
 
@@ -79,8 +79,8 @@ Templates you can copy into a repository live in `assets/`:
 |---|---|
 | `assets/never-publish.txt` (patterns for chat links, keys, tokens, home paths) | `.github/never-publish.txt` |
 | `assets/githooks/` (check-text.sh, commit-msg, pre-push, setup.sh) | `.githooks/`, then `bash .githooks/setup.sh` |
-| `assets/claude-settings.json` | `.claude/settings.json` |
-| `assets/AGENTS.md` | `AGENTS.md` (edit the commands), with a `CLAUDE.md` that is the one line `@AGENTS.md` |
+| `assets/claude-settings.json` (Claude Code format; translate the deny rules for other tools) | `.claude/settings.json`, only if the project uses Claude Code |
+| `assets/AGENTS.md` | `AGENTS.md` (edit the commands), plus an adapter for each tool in use that doesn't read it |
 
 Adapt the copies to the project (its test command, its email) rather than pasting blindly, and keep every never-publish checker (git hooks, the CI workflow, a test over tracked files) reading the one list.
 

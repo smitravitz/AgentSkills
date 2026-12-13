@@ -55,10 +55,12 @@ fi
 echo
 echo "Agent files"
 if [ -f AGENTS.md ]; then ok "AGENTS.md"; else warn "No AGENTS.md (template: assets/AGENTS.md)"; fi
-if [ -f CLAUDE.md ] || [ -f .claude/CLAUDE.md ]; then ok "CLAUDE.md"; else warn "No CLAUDE.md for Claude Code"; fi
+# Tool adapters are optional: a tool that reads AGENTS.md itself needs none.
+# Claude Code's adapter, when present, should only import AGENTS.md.
 if [ -f CLAUDE.md ] && [ "$(tr -d '[:space:]' < CLAUDE.md)" != "@AGENTS.md" ]; then
   warn "  CLAUDE.md isn't just @AGENTS.md: the rules can drift, and \"See AGENTS.md\" may not be followed"
 fi
+# Agent permission settings (Claude Code's format) may only take permissions away.
 if [ -f .claude/settings.json ]; then
   ok ".claude/settings.json"
   if grep -q '"deny"' .claude/settings.json; then ok "  has deny rules"; else warn "  no permission deny rules"; fi
@@ -66,11 +68,16 @@ if [ -f .claude/settings.json ]; then
   if grep -q -E '"(allow|env|apiKeyHelper|enableAllProjectMcpServers|enabledPlugins|extraKnownMarketplaces)"' .claude/settings.json; then
     fix "  grants something (allow, env, MCP or plugin settings): agent files should only take permissions away"
   fi
-else
-  warn "No .claude/settings.json (template: assets/claude-settings.json)"
+elif [ -d .claude ]; then
+  warn "A .claude/ folder without settings.json: add deny rules (template: assets/claude-settings.json)"
 fi
-for config in .mcp.json .vscode/mcp.json .cursor .gemini .codex .continue .github/copilot-instructions.md; do
-  if [ -e "$config" ]; then fix "$config steers an agent outside AGENTS.md: remove it, or say why it's needed"; fi
+# MCP server files make the repository extend an agent's reach on its own.
+for config in .mcp.json .vscode/mcp.json; do
+  if [ -e "$config" ]; then fix "$config adds MCP servers: remove it, or say why it's needed"; fi
+done
+# Other tools' instruction files should point at AGENTS.md, not hold a second rule set.
+for config in .cursorrules .cursor/rules GEMINI.md .gemini .codex .continue .github/copilot-instructions.md; do
+  if [ -e "$config" ]; then warn "$config: check it only points to AGENTS.md or takes permissions away"; fi
 done
 if [ -d .claude/hooks ]; then fix ".claude/hooks/ holds agent hooks: move the checks into git hooks and tests"; fi
 if [ -f .claude/settings.local.json ] && ! git check-ignore -q .claude/settings.local.json; then

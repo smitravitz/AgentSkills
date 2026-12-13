@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-<!-- Copy to the repository root as AGENTS.md, with a CLAUDE.md that is the one line @AGENTS.md. -->
+<!-- Copy to the repository root as AGENTS.md. For an agent tool that doesn't read AGENTS.md, add a one-line adapter that imports it (for Claude Code: a CLAUDE.md holding @AGENTS.md). -->
 
 ## Commands
 - Install: `npm ci`
@@ -11,10 +11,10 @@
 ## Agent scope
 Do the task you were given, inside this repository, and nothing else.
 - Don't add or change dependencies, network access, GitHub workflows, git hooks, agent files
-  (`AGENTS.md`, `CLAUDE.md`, `.claude/`), `.npmrc` or `.github/never-publish.txt` unless the
+  (`AGENTS.md`, tool adapters, agent permission settings), `.npmrc` or `.github/never-publish.txt` unless the
   task is about them. If the task seems to need one of these, stop and ask.
-- No hooks, MCP servers, allow rules or other agents' config files: `.claude/settings.json` may
-  only take permissions away.
+- No agent hooks, MCP servers or allow rules: agent permission settings may only take
+  permissions away.
 - Don't open pull requests, issues, comments, releases or tags, and don't post anywhere.
 - Don't read or write outside this folder. The only network use is installing dependencies and
   `git push` of your branch.
