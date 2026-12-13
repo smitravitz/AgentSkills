@@ -65,6 +65,29 @@ for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
     if len(description_match.group(1).strip('"')) > 1024:
         problems.append(f"{where}: description is over 1024 characters")
 
+# Skill text must stay free of personal details: the owner's own handle,
+# home folders and personal email addresses. Credits in manifests and
+# licence files are allowed.
+owner_name = marketplace["owner"]["name"]
+personal_text = re.compile(
+    re.escape(owner_name)
+    + r"|/(Users|home)/[a-z][a-z0-9._-]+/"
+    + r"|C:\\Users\\[A-Za-z]"
+    + r"|[A-Za-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|gmx|aol)\.[a-z]{2,}",
+    re.IGNORECASE,
+)
+skill_files = list(root.glob("plugins/*/skills/**/*")) + list(root.glob("plugins/*/shared/**/*"))
+for path in sorted(skill_files):
+    if not path.is_file() or path.name.upper().startswith("LICENSE"):
+        continue
+    try:
+        text = path.read_text()
+    except UnicodeDecodeError:
+        continue
+    for number, line in enumerate(text.splitlines(), 1):
+        if personal_text.search(line):
+            problems.append(f"{path.relative_to(root)}:{number}: personal detail")
+
 # No tracked text file may carry a chat link.
 for path in root.rglob("*"):
     if ".git" in path.parts or not path.is_file() or path.name == "check.py":
