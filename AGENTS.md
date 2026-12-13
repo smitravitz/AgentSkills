@@ -26,7 +26,7 @@ Every skill must work for a stranger who has never met the author. Before adding
 
 - Follow the [Agent Skills](https://agentskills.io) format: a `SKILL.md` with `name` (lowercase letters, digits and hyphens, matching its folder, at most 64 characters) and `description` (what it does and when to use it, at most 1024 characters).
 - Put only what changes the agent's behaviour in `SKILL.md`; move long reference material to `references/`, loaded on demand.
-- **Group skills.** A plugin with two or more skills that are often used together gets a group skill named after the plugin (like `app-studio` or `simple-scripts`) that loads them in one command, when that lowers token use: one load instead of several, shared files read once, members skipped when the task doesn't need them. Keep its description short and narrow, because every description costs tokens in every session. See `plugins/foss-app-studio/skills/observe/references/skill-authoring.md`.
+- **Group skills.** A plugin with two or more skills that are often used together gets a group skill named after the plugin (like `app-studio` or `simple-scripts`) that loads them in one command, when that lowers token use: one load instead of several, shared files read once, members skipped when the task doesn't need them. Keep its description short and narrow, because every description costs tokens in every session. See `plugins/skill-workshop/skills/observe/references/skill-authoring.md`.
 - Test any command a skill tells the agent to run before committing it.
 
 ## Versions and releases

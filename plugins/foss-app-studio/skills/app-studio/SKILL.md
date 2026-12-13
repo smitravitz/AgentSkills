@@ -1,6 +1,6 @@
 ---
 name: "app-studio"
-description: "Run the whole foss-app-studio toolkit on one app task in a single command: observe, a survey, GitHub workflow and safety, principled implementation test-first, UI design, and privacy rules when the project opts in. Use only when the user invokes /app-studio, calls it the app builder (\"use the app builder\", \"run app builder on this\"), or asks to use the whole studio, all the app skills, or the full toolkit."
+description: "Run the whole app-building toolkit on one app task in a single command: observe, a survey, GitHub workflow and safety, principled implementation test-first, UI design, and privacy rules when the project opts in. Use only when the user invokes /app-studio, calls it the app builder (\"use the app builder\", \"run app builder on this\"), or asks to use the whole studio, all the app skills, or the full toolkit."
 ---
 
 # App Studio
@@ -27,8 +27,11 @@ in the first turn, before reading code or making changes.
    trackers, telemetry, data exfiltration, anti-features, reproducible builds, de-Googled,
    offline-first, or the licences of bundled data, fonts or assets). Otherwise skip it.
 
-Where a tool namespaces skills by plugin, use the prefixed names (`foss-app-studio:observe`,
-`foss-app-studio:github-best-practices`, and so on).
+`app-architect`, `frontend-design` and `privacy-first-foss` ship in the foss-app-studio plugin;
+`github-best-practices`, `improve-project` and `tdd` in dev-workflow; `observe` in
+skill-workshop. Where a tool namespaces skills by plugin, use the prefixed names
+(`dev-workflow:tdd`, `skill-workshop:observe`, and so on). If a skill isn't installed, say which
+plugin provides it and carry on with the rest.
 
 ## 2. Say what loaded
 

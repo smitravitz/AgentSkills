@@ -24,14 +24,15 @@ npx skills add smitravitz/AgentSkills --skill click
 
 | Plugin | Version | Skills | What it does |
 |---|---|---|---|
-| [foss-app-studio](plugins/foss-app-studio) | 0.8.0 | `app-studio`, `observe`, `github-best-practices`, `tdd`, `app-architect`, `frontend-design`, `improve-project`, `privacy-first-foss` | Build privacy-first FOSS apps: test-first, principled architecture, distinctive UI, audits, safe GitHub workflow. `app-studio` runs them all. |
+| [foss-app-studio](plugins/foss-app-studio) | 0.9.0 | `app-studio`, `app-architect`, `frontend-design`, `privacy-first-foss`, `flashcard-maker` | Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene. `app-studio` runs the whole toolkit, together with dev-workflow and skill-workshop. |
+| [dev-workflow](plugins/dev-workflow) | 0.1.0 | `dev-workflow`, `github-best-practices`, `improve-project`, `tdd`, `isolate-first-debugging` | Coding practice for any repository: safe GitHub workflow with agents, audits, test-first changes, isolate-first debugging. `dev-workflow` loads what a task needs. |
+| [skill-workshop](plugins/skill-workshop) | 0.1.0 | `observe`, `personalization-instructions` | Improve how agents are set up: skills that learn from work sessions, and instructions for any assistant. |
 | [simple-scripts](plugins/simple-scripts) | 0.4.0 | `simple-scripts`, `bash-simple`, `python-simple`, `html-simple` | Bash, Python and offline HTML written to be simple to read. `simple-scripts` loads the shared rules once, then the languages a task needs. |
-| [isolate-first-debugging](plugins/isolate-first-debugging) | 0.1.0 | `isolate-first-debugging` | Rank likely causes, run the cheapest decisive check first, fix with the smallest diff. |
 | [click](plugins/click) | 0.1.1 | `click` | Make a technical concept click: core mental model, real terms, a minimal trace. |
-| [flashcard-maker](plugins/flashcard-maker) | 0.1.3 | `flashcard-maker` | Build an offline typed-recall flashcard game. |
-| [personalization-instructions](plugins/personalization-instructions) | 0.3.0 | `personalization-instructions` | Write or audit custom instructions, memory and agent instruction files for any assistant, with a scored rubric. |
 | [proof-writer-ai](plugins/proof-writer-ai) | 0.2.0 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
 | [rag-chunk-prep](plugins/rag-chunk-prep) | 0.2.1 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
+
+Plugins that were merged into others (`isolate-first-debugging`, `personalization-instructions`, `flashcard-maker`) are renamed in the catalogue, so existing installs move to the plugin that now holds them.
 
 ## Layout
 

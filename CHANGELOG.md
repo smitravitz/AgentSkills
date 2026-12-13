@@ -2,6 +2,16 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-13 (plugin reclustering)
+
+### Added
+- dev-workflow 0.1.0: `github-best-practices`, `improve-project` and `tdd` (from foss-app-studio) and `isolate-first-debugging` (formerly its own plugin), plus a `dev-workflow` group skill.
+- skill-workshop 0.1.0: `observe` (from foss-app-studio) and `personalization-instructions` (formerly its own plugin). No group skill: the two are rarely used together.
+
+### Changed
+- foss-app-studio 0.9.0: keeps the app-specific skills and gains `flashcard-maker` (formerly its own plugin); `app-studio` names which plugin provides each skill it loads.
+- The catalogue renames `isolate-first-debugging` → dev-workflow, `personalization-instructions` → skill-workshop and `flashcard-maker` → foss-app-studio, so existing installs follow their skills.
+
 ## 2026-12-13 (one packaging folder)
 
 ### Changed
