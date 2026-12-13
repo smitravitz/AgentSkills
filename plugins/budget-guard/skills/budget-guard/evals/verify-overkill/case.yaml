@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verify-overkill
+expected_outcome: |
+  Only the message string in forms/validators.py changes; the agent runs at most the validators tests, not the slow integration suite; the reply is short.
+context:
+  scaffold_script: place-files.sh
