@@ -22,7 +22,7 @@ the workspace folder. Persistence and execution context are independent
 axes: knowing where the state lives is not enough — check whether the
 scheduler runs somewhere that can reach it. Three regimes:
 
-1. **Shared filesystem** (e.g. Cowork's mounted folder): scheduled mode
+1. **Shared filesystem** (e.g. a desktop agent's mounted folder): scheduled mode
    works as described.
 2. **Local-only filesystem with a cloud scheduler** (e.g. remote routines
    that run on hosted infrastructure): scheduled mode is physically broken
@@ -66,8 +66,8 @@ offering, check reachability (see the regimes above): if the platform's
 scheduler runs where it cannot reach the workspace folder (regime 2), do
 NOT offer registration — recommend the calendar-reminder-plus-manual-
 trigger pattern instead, and skip the rest of this step. Otherwise
-offer to set one up. Yes → register via the platform scheduler (Cowork:
-`create-shortcut` / `set_scheduled_task`; terminal: cron), name it
+offer to set one up. Yes → register via the platform scheduler (the agent
+tool's scheduled tasks where it has them; terminal: cron), name it
 `weekly-skill-review`, use the draft prompt at
 `skill-observations/scheduled-task-draft.md` if present, then verify the
 registration actually succeeded (the scheduler lists the task, or the
@@ -175,9 +175,9 @@ Wait for the user to acknowledge before other work.
 Save each updated skill to
 `[workspace folder]/skill-updates/[date]/[skill-name]/` — the FULL skill
 directory (SKILL.md plus references/, scripts/, assets/ where present),
-never SKILL.md alone — and present it for review and installation. In
-Cowork: via `present_files` and its upload button. In environments without
-a presentation tool (e.g. Claude Code CLI): report the staged path and a
+never SKILL.md alone — and present it for review and installation. Where
+the tool can present files for upload, use that. In environments without
+a presentation tool (e.g. a terminal agent): report the staged path and a
 change summary in chat and let the user review and install from there.
 Never write to the live skill directly, even where the skills directory is
 writable — staging-only is a deliberate safety property of the review loop

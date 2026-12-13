@@ -7,11 +7,12 @@ in an environment without filesystem access.
 
 Description-level matching alone can miss invocation when the agent is
 focused on the task, so pair the skill with a configuration-level
-instruction (CLAUDE.md, project instructions, or equivalent):
+instruction (the agent instruction file such as `AGENTS.md` or `CLAUDE.md`,
+project instructions, or equivalent):
 
 ```
 At the start of any task-oriented session — any interaction where you will
-use tools and produce deliverables — invoke the task-observer skill before
+use tools and produce deliverables — invoke the observe skill before
 beginning work. This ensures skill improvement opportunities are captured
 throughout the session.
 
@@ -23,17 +24,18 @@ review.
 ```
 
 **Config detection (once per session):** with filesystem access, check the
-workspace root's CLAUDE.md (or equivalent) for a task-observer activation
+workspace root's agent instruction file (`AGENTS.md`, `CLAUDE.md` or
+equivalent) for a observe activation
 instruction — suggest adding it if absent, creating the file if none
 exists. Without filesystem access, check the system prompt / project
 instructions and suggest the user add the instruction there. Keep the
 suggestion to a sentence or two.
 
 **Anti-pattern:** don't chain activation through another skill — load
-task-observer and related skills independently from configuration; a broken
+observe and related skills independently from configuration; a broken
 chain silences all observation activity.
 
-**If CLAUDE.md (or the equivalent config) is governance-protected:** some
+**If the agent instruction file is governance-protected:** some
 setups guard shared config files with hooks or file-protection rules that
 deny agent edits. If an edit to the config is denied, never retry the same
 edit blindly and never attempt to bypass the guard — a denial is the
@@ -51,9 +53,9 @@ governance-tracked config — many setups gate exactly those files.
 
 ## Compaction behaviour
 
-When context compacts mid-task, the CLAUDE.md structural trigger re-invokes
+When context compacts mid-task, the instruction-file structural trigger re-invokes
 this skill on the resumed session automatically (the resumed session reads
-CLAUDE.md anew). Observations before and after compaction append to the
+the instruction file anew). Observations before and after compaction append to the
 same log with continuous numbering. This is the main reason the structural
 trigger exists — a resumed session's opening message may not match the
 description triggers.

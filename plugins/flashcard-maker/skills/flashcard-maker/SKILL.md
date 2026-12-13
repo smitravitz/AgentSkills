@@ -155,7 +155,7 @@ and "History".
   (add `media-src 'self' file:` for audio). `file:` is there because not every browser counts a
   file URL as 'self'.
 - A `privacy.toml` at the root states the budget: no permissions, no hosts, no links. It opts the
-  repository into `foss-app-studio:privacy-first-foss`; load that skill when building or auditing.
+  repository into `privacy-first-foss`; load that skill when building or auditing.
 - History uses localStorage, which works over file://. Chromium gives every page opened from disk
   one shared storage area, so another local HTML file can read or erase it; Firefox keeps each
   file separate, so moving the folder can start a fresh history. Keep one namespaced key per app,
@@ -218,16 +218,15 @@ and "History".
 
 ## Repository and agent files
 Agents build and maintain these apps, so the repository keeps them inside the task. Load
-`foss-app-studio:privacy-first-foss` (section 7 and its `references/agent-scope.md`) and
-`foss-app-studio:github-best-practices` for the agent files, hooks, workflows and their tests.
+`privacy-first-foss` (section 7 and its `references/agent-scope.md`) and
+`github-best-practices` for the agent files, hooks, workflows and their tests.
 On top of those, this app needs:
 - an "Agent scope" section in `AGENTS.md` that also fences off `privacy.toml` and the licence
   records (`third-party.json`, `THIRD_PARTY.md`, `LICENSES/`);
 - `.githooks/` turned on with `bash .githooks/setup.sh EMAIL`, so setup never stops to ask;
 - `.npmrc` with `ignore-scripts=true`, since the test tooling comes from npm.
-If those skills aren't installed, keep agent files to deny rules only (`AGENTS.md`, a one-line
-`CLAUDE.md` of `@AGENTS.md`, and a `.claude/settings.json` with `attribution.sessionUrl: false`
-and deny rules), and keep workflows read-only with actions pinned to a commit SHA.
+If those skills aren't installed, keep agent files to `AGENTS.md`, a one-line adapter that
+imports it for any tool that doesn't read it, and deny-only permission settings, and keep workflows read-only with actions pinned to a commit SHA.
 
 ## Feel
 - No late arrivals: nothing on screen changes after it first appears unless the player caused it.

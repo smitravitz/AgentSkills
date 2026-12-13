@@ -4,7 +4,7 @@ Read when: the `architecture` mode, and audit category 5 (Architecture & code qu
 
 Goal: turn shallow modules into deep ones, for testability and so people and agents can find their way around.
 
-**Vocabulary** (use these words exactly; if a `codebase-design` skill is installed, load it for the full version):
+**Vocabulary** (use these words exactly):
 
 - **Module**: a unit with an interface and an implementation (a file, class, package).
 - **Interface**: everything a caller must know to use it, including invariants and errors.

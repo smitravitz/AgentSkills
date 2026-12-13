@@ -16,7 +16,10 @@ problems = []
 chat_link = re.compile(
     r"claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}"
     r"|session_01[0-9a-z]{8,}"
-    r"|claude-session *: *https?://",
+    r"|claude-session *: *https?://"
+    r"|chatgpt\.com/(share|c)/[a-z0-9-]{6,}"
+    r"|gemini\.google\.com/(share|app)/[a-z0-9]{6,}"
+    r"|g\.co/gemini/share/[a-z0-9]{6,}",
     re.IGNORECASE,
 )
 
@@ -87,6 +90,28 @@ for path in sorted(skill_files):
     for number, line in enumerate(text.splitlines(), 1):
         if personal_text.search(line):
             problems.append(f"{path.relative_to(root)}:{number}: personal detail")
+
+# Skills must run in any agent tool: no names of one harness's internal
+# tools, which other tools don't have.
+harness_only = re.compile(r"\b(Skill tool|TodoWrite|present_files|AskUserQuestion)\b")
+for path in sorted(skill_files):
+    if not path.is_file() or path.suffix not in (".md", ".txt", ".yaml", ".yml"):
+        continue
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if harness_only.search(line):
+            problems.append(f"{path.relative_to(root)}:{number}: names one tool's internal tool")
+
+# A skill must be self-contained, so shared files are copied into each skill.
+# Every copy must match its source.
+for shared in sorted(root.glob("plugins/*/shared/*.md")):
+    for copy in sorted(shared.parent.parent.glob(f"skills/*/references/{shared.name}")):
+        if copy.read_text() != shared.read_text():
+            problems.append(f"{copy.relative_to(root)} differs from {shared.relative_to(root)}")
+
+# No skill may reach outside its own folder.
+for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
+    if "../" in re.sub(r"file:///\.\.\./", "", skill_file.read_text()):
+        problems.append(f"{skill_file.relative_to(root)}: refers outside its own folder (../)")
 
 # No tracked text file may carry a chat link.
 for path in root.rglob("*"):

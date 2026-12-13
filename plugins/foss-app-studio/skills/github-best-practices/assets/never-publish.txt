@@ -9,6 +9,9 @@
 claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}
 session_01[0-9a-z]{8,}
 claude-session *:
+chatgpt\.com/(share|c)/[a-z0-9-]{6,}
+gemini\.google\.com/(share|app)/[a-z0-9]{6,}
+g\.co/gemini/share/[a-z0-9]{6,}
 # Private keys and common token formats.
 -----BEGIN [A-Z ]*PRIVATE KEY-----
 gh[pousr]_[A-Za-z0-9]{36}

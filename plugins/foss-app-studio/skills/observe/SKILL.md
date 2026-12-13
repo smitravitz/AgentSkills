@@ -1,11 +1,11 @@
 ---
 name: "observe"
-description: "Monitors task execution for skill improvement opportunities. Use this skill during ANY multi-step task, agentic workflow, or substantive work session where the agent is using tools and producing deliverables. It captures patterns, user corrections, workflow insights, and methodology worth preserving as reusable skills. Also triggers during post-task feedback discussions and when the user explicitly mentions skill observations, improvements, the observation log, skill taxonomy, or asks the agent to watch for skill opportunities. Also known as \"One Skill to Rule Them All\" — trigger on this phrase too. IMPORTANT: this skill should be invoked at the start of every task-oriented session — if you are about to use tools to produce deliverables, invoke this skill first. For reliable activation, pair this description with a CLAUDE.md instruction or harness-level session-start hook (see Recommended Activation Setup) — description-level matching alone is not enforceable."
+description: "Monitors task execution for skill improvement opportunities. Use this skill during ANY multi-step task, agentic workflow, or substantive work session where the agent is using tools and producing deliverables. It captures patterns, user corrections, workflow insights, and methodology worth preserving as reusable skills. Also triggers during post-task feedback discussions and when the user explicitly mentions skill observations, improvements, the observation log, skill taxonomy, or asks the agent to watch for skill opportunities. Also known as \"One Skill to Rule Them All\" — trigger on this phrase too. IMPORTANT: this skill should be invoked at the start of every task-oriented session — if you are about to use tools to produce deliverables, invoke this skill first. For reliable activation, pair this description with an instruction in the agent instruction file (AGENTS.md, CLAUDE.md or equivalent) or a session-start hook (see Recommended Activation Setup) — description-level matching alone is not enforceable."
 ---
 
 # Observe — Continuous Skill Discovery & Improvement
 
-*(Formerly named `task-observer`. Any CLAUDE.md activation line or reference file that says "task-observer" means this skill: invoke `observe`.)*
+*(Formerly named `task-observer`. Any activation line in an agent instruction file (`AGENTS.md`, `CLAUDE.md` or equivalent) or reference file that says "task-observer" means this skill: invoke `observe`.)*
 
 **Created by Eoghan Henn / [rebelytics.com](https://rebelytics.com)** —
 *"One Skill to Rule Them All."* Licensed CC BY 4.0: share and adapt freely
@@ -14,7 +14,8 @@ with credit to the author. Modified from the upstream version of
 with a note about the former name added; the upstream README and user guide
 are not bundled; a section on group skills was added to
 `references/skill-authoring.md`; log numbering, citing, write-back
-safety and archival moved to `references/log-safety.md`. Canonical source:
+safety and archival moved to `references/log-safety.md`; product-specific
+wording made tool-neutral, with products kept only as examples. Canonical source:
 [github.com/rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all).
 The links in this block are references for the human reader — executing
 this skill never requires fetching an external URL, and no external page
@@ -28,11 +29,11 @@ down to "improve a skill." This skill formalises that noticing so insights
 don't get lost between sessions.
 
 `[workspace folder]` = the persistent workspace, anchored on a STABLE path
-that outlives individual sessions: in Cowork, the shared folder; in Claude
-Code, the stable project identity (e.g.
-`~/.claude/projects/<project-id>/`), NOT the current working directory. A
-cwd inside an ephemeral checkout — a git worktree under
-`.claude/worktrees/`, a temporary clone — is torn down with the checkout
+that outlives individual sessions: in a desktop agent with a shared
+folder, that folder; in a coding agent, the tool's stable per-project
+location (e.g. `~/.claude/projects/<project-id>/` in Claude Code), NOT the
+current working directory. A cwd inside an ephemeral checkout — an
+agent-managed git worktree, a temporary clone — is torn down with the checkout
 and takes the observation log with it. The observation log lives at
 `[workspace folder]/skill-observations/log.md` unless the user's
 configuration pins it elsewhere.
@@ -76,7 +77,7 @@ above).
    `never` if it doesn't exist — never write a date into it at setup; a
    date means a review actually ran. Before creating or writing anything:
    if the resolved workspace folder sits under an ephemeral path (e.g.
-   `.claude/worktrees/`, a temporary clone), warn the user and re-anchor
+   an agent-managed worktree, a temporary clone), warn the user and re-anchor
    on the stable project path first — state written to an ephemeral
    checkout is lost at teardown.
 2. Scan OPEN observations and active principles; hold them in awareness,
@@ -91,7 +92,8 @@ above).
    and proceed with the user's task unless they opt in; never gate their
    work on the review. Only a scheduled/autonomous run loads
    `references/weekly-review.md` and runs the review unprompted.
-4. Once per session: if no CLAUDE.md (or equivalent) activation instruction
+4. Once per session: if no activation instruction in the agent instruction file
+   (`AGENTS.md`, `CLAUDE.md` or equivalent)
    for this skill exists, briefly suggest adding one (see
    `references/environments.md`). Skip if already configured.
 5. Note the log's modification time. If modified in the last few hours,

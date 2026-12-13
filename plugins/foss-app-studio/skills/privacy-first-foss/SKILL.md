@@ -161,7 +161,7 @@ advice.
 The rule: **files that steer agents or automation take permissions away; they never act.** An
 agent hook, an MCP server or a workflow with write access is part of what the project does, so
 it falls under the budget. Load `references/agent-scope.md` when a change touches
-`.claude/`, `AGENTS.md`, `CLAUDE.md`, any other agent config, `.github/workflows/`, git hooks or
+`AGENTS.md`, a tool adapter or agent settings folder, MCP server files, `.github/workflows/`, git hooks or
 `.npmrc`, and during an audit. It lists the allowed settings, the one-instruction-file rule,
 workflow limits, how to protect main, and the agent-scope test.
 
@@ -194,10 +194,10 @@ step below, with a test per check).
 7. **Third-party material**: section 6. Every shipped data file, font and asset traced to its
    origin, its licence allowed, its credit shown, and a CI test holding all of it. Without such a
    test, say so and offer to add one.
-8. **Agent and automation scope**: section 7, file by file: `.claude/`, `AGENTS.md`,
-   `CLAUDE.md`, other agents' config, `.github/workflows/`, `.githooks/`, `.npmrc`, Dependabot.
-   Feed each agent hook the JSON its harness would send (with `cwd` and `transcript_path` under a
-   home folder) and see what it does. Check whether main is protected on the server (rulesets).
+8. **Agent and automation scope**: section 7, file by file: `AGENTS.md`, each
+   tool adapter and agent settings file, MCP server files, `.github/workflows/`, `.githooks/`, `.npmrc`, Dependabot.
+   Feed each agent hook the input its tool would send (with the working directory and transcript
+   path under a home folder) and see what it does. Check whether main is protected on the server (rulesets).
 9. **Never published**: the never-publish list against every tracked file and every commit and
    tag message, and commit author emails.
 

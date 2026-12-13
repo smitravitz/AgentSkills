@@ -22,10 +22,11 @@ setup.
   data in and out by hand.
 - **Scheduled tasks**: when they ask for the same check or report on a
   rhythm.
-- **Claude Code layer**: `~/.claude/CLAUDE.md` for coding rules, `.claude/rules/`
-  for rules scoped to paths, `settings.json` permissions, hooks for hard
-  guarantees, `/doctor prompt-audit` for periodic checks of CLAUDE.md.
-  [claude-code-memory]
+- **Coding-agent layer**: a user-level instruction file for coding rules,
+  the repository's `AGENTS.md`, rules scoped to paths, permission settings,
+  and hooks for hard guarantees, in whichever agent tool the user runs (in
+  Claude Code: `~/.claude/CLAUDE.md`, `.claude/rules/`, `settings.json`,
+  `/doctor prompt-audit`). [claude-code-memory]
 - **Repo enforcement**: GitHub rulesets, required checks, or a workflow that
   blocks a forbidden pattern, when a rule must never break in published work.
 - **Docs, Sheets, Slides artifacts**: when they ask for files they then

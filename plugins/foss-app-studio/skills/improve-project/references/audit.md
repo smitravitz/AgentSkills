@@ -18,7 +18,7 @@ A finding needs evidence: `orders/api.ts:142 issues one query per item inside a 
 
 **6. Dependencies & migrations**: costly major-version lag (EOL, security cutoffs), deprecated APIs with removal dates, abandoned dependencies on critical paths, duplicates solving one problem, lockfile drift. Estimate blast radius for each migration.
 
-**7. DX & tooling**: missing typecheck/lint/format/hooks, slow feedback loops, wrong or incomplete setup docs, undocumented env vars, no `CLAUDE.md`/`AGENTS.md` where agents will execute plans, unstructured logs.
+**7. DX & tooling**: missing typecheck/lint/format/hooks, slow feedback loops, wrong or incomplete setup docs, undocumented env vars, no `AGENTS.md` where agents will execute plans, unstructured logs.
 
 **8. Docs** (lowest default priority): public API without reference docs, decisions nobody can reconstruct in contested areas, docs that are actively wrong.
 

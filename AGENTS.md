@@ -5,7 +5,7 @@ This repository publishes agent skills for anyone to install and reuse. Everythi
 ## Layout
 
 - `.claude-plugin/marketplace.json` lists every plugin.
-- `plugins/<plugin>/.claude-plugin/plugin.json` holds the plugin's name, version and description.
+- `plugins/<plugin>/.claude-plugin/plugin.json` holds the plugin's name, version and description. These manifests are packaging for installers, never instructions.
 - `plugins/<plugin>/skills/<skill>/SKILL.md` is one skill, with its `references/`, `scripts/`, `assets/` and licence file beside it.
 - `scripts/check.py` checks manifests, skill frontmatter and published text. CI (`.github/workflows/check.yml`) runs it on every push.
 
@@ -19,6 +19,8 @@ Every skill must work for a stranger who has never met the author. Before adding
 - **No dependencies on unpublished skills.** Don't name a skill, command or file that isn't in this repository or a public, cited source.
 - **No AI chat traces.** No links to chat sessions, session ids or `Claude-Session:` trailers, in files, commits, tags or release notes.
 - **Professional tone.** Plain, direct, third-person instructions. No first-person anecdotes, in-jokes, marketing copy or status notes such as "for now" or "I usually".
+- **Tool-agnostic.** A skill must run in any agent tool that loads `SKILL.md` folders. Describe capabilities ("load the skill", "run the script", "ask the user"), not one product's internal tool names. Name products only as examples, alongside alternatives, or where the skill is about that product's own settings. Refer to other skills by bare name.
+- **Self-contained.** A skill reads only files inside its own folder. A file several skills share lives in `plugins/<plugin>/shared/` and is copied into each skill's `references/`; `scripts/check.py` fails while a copy differs.
 - **Keep third-party credit.** Skills adapted from others keep their licence file and attribution block, and say what was changed.
 
 ## Writing skills
@@ -38,7 +40,7 @@ Every skill must work for a stranger who has never met the author. Before adding
 
 ```
 python3 scripts/check.py
-claude plugin validate .
+claude plugin validate .    # where Claude Code is installed
 ```
 
 Both must pass. Then re-read every changed line against "Public-facing content" above: the checker catches known patterns, not every personal detail.

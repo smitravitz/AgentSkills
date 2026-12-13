@@ -19,7 +19,7 @@ jobs:
         run: python3 scripts/check.py
       - name: Check commit messages for chat links
         run: |
-          pattern='claude-session *: *https?://|claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}|session_01[0-9a-z]{8,}'
+          pattern='claude-session *: *https?://|claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}|session_01[0-9a-z]{8,}|chatgpt\.com/(share|c)/[a-z0-9-]{6,}|gemini\.google\.com/(share|app)/[a-z0-9]{6,}|g\.co/gemini/share/[a-z0-9]{6,}'
           found="$(git log --all -i -E --grep="$pattern" --format='%h %s')"
           if [ -n "$found" ]; then
             echo "Commits with chat links:"

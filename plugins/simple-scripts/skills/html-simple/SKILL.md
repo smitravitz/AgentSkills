@@ -5,7 +5,7 @@ description: "Write a single self-contained HTML file that is simple to read, ex
 
 # HTML Simple
 
-**Load the shared rules first.** Read `../../shared/simple-core.md` (relative to this skill's base directory) before writing anything, unless it is already loaded in this session (for example by `/simple-scripts`): then skip the second read. It holds the rules every simple-scripts skill shares: explaining as you go, readable names, nothing clever, shape, new vs rewrite, pre-flight and response format. This file adds only the HTML specifics and wins where the two differ. If the shared file is missing, tell the user the plugin install is incomplete and continue with this file.
+**Load the shared rules first.** Read `references/simple-core.md` before writing anything, unless it is already loaded in this session (for example by the `simple-scripts` group skill): then skip the second read. It holds the rules every simple-scripts skill shares: explaining as you go, readable names, nothing clever, shape, new vs rewrite, pre-flight and response format. This file adds only the HTML specifics and wins where the two differ. If the shared file is missing, tell the user the skill install is incomplete and continue with this file.
 
 The user opens one `.html` file in a text editor and follows it top to bottom: styles, then the page, then the script. Then they double-click it and it works, with no internet, no server and no build step.
 

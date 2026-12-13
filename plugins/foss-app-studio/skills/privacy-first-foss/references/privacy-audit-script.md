@@ -43,9 +43,10 @@ or unreadable. Print one line per finding, worst first, naming the file and the 
    allows only `'self'`, `'none'` or budgeted hosts.
 6. **Build hygiene** (Android): `dependenciesInfo` excluded, no `android:debuggable`, no
    cleartext traffic, an explicit backup rule.
-7. **Agent scope** (`references/agent-scope.md`): tracked agent files are exactly `AGENTS.md`,
-   `CLAUDE.md` and `.claude/settings.json`; `CLAUDE.md` is `@AGENTS.md`; the settings hold only
-   `attribution` and `permissions.deny`; no other agents' config; workflows read-only at the top
+7. **Agent scope** (`references/agent-scope.md`): tracked agent files are exactly `AGENTS.md` plus
+   the adapters and settings files the script lists for the tools in use; each adapter only
+   imports `AGENTS.md` (Claude Code: `CLAUDE.md` is `@AGENTS.md`); each settings file holds only
+   deny rules and switches that remove things; no MCP server files; workflows read-only at the top
    with job writes on an allow-list, no `pull_request_target` or `workflow_run`, actions pinned to
    a SHA and none an AI agent; `.npmrc` sets `ignore-scripts=true`; the pre-push hook refuses main.
 8. **Never published**: every tracked text file against `.github/never-publish.txt`, reporting
@@ -57,7 +58,7 @@ or unreadable. Print one line per finding, worst first, naming the file and the 
 privacy.toml: hosts [], links ["docs.example.org"], permissions []
 FAIL permissions  node_modules/some-haptics-plugin/android/.../AndroidManifest.xml  android.permission.VIBRATE not in budget
 FAIL network      src/settings.js:42  fetch("https://api.example.net/ping") is an automatic request to a host not in network.hosts
-FAIL agent-scope  .claude/settings.json  has "hooks": agent files may only take permissions away
+FAIL agent-scope  <agent settings file>  has "hooks": agent files may only take permissions away
 ok   csp          index.html
 3 findings
 ```

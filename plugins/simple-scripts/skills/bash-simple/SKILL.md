@@ -5,7 +5,7 @@ description: Write Bash scripts that are simple to read - plain top-to-bottom fl
 
 # Bash Simple Scripts
 
-**Load the shared rules first.** Read `../../shared/simple-core.md` (relative to this skill's base directory) before writing anything, unless it is already loaded in this session (for example by `/simple-scripts`): then skip the second read. It holds the rules every simple-scripts skill shares: explaining as you go, readable names, nothing clever, shape, new vs rewrite, pre-flight and response format. This file adds only the Bash specifics and wins where the two differ. If the shared file is missing, tell the user the plugin install is incomplete and continue with this file.
+**Load the shared rules first.** Read `references/simple-core.md` before writing anything, unless it is already loaded in this session (for example by the `simple-scripts` group skill): then skip the second read. It holds the rules every simple-scripts skill shares: explaining as you go, readable names, nothing clever, shape, new vs rewrite, pre-flight and response format. This file adds only the Bash specifics and wins where the two differ. If the shared file is missing, tell the user the skill install is incomplete and continue with this file.
 
 Bash makes simple-to-read harder than most languages because its shortest way to write something is usually the hardest to read, and often subtly wrong. So this skill leans hard on writing things out.
 

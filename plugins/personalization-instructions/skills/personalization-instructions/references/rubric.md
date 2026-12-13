@@ -13,7 +13,7 @@ Bands: 90–100 exemplary · 75–89 solid · 50–74 needs work · below 50 fai
 |---|---|
 | 8 ★ | Every account-level line matters in most chats; no project-only rules |
 | 6 | Processes and reference material live in skills, projects or files, not the account layer |
-| 6 | No duplication or drift across layers (instructions, memory, CLAUDE.md, projects) |
+| 6 | No duplication or drift across layers (instructions, memory, agent instruction files, projects) |
 
 **Clarity (25)**
 | W | Check |
@@ -29,7 +29,7 @@ Bands: 90–100 exemplary · 75–89 solid · 50–74 needs work · below 50 fai
 |---|---|
 | 6 | No no-ops: lines asking for things the model already does by default |
 | 5 | No sediment: finished projects, old jobs, old menu paths, workarounds for retired models |
-| 5 | Non-obvious rules give a reason; Claude generalizes from the reason [anthropic-prompting] |
+| 5 | Non-obvious rules give a reason; models generalize from the reason [anthropic-prompting] |
 | 4 | Emphasis is calibrated: no walls of CRITICAL, MUST or capitals, which make current models overtrigger [anthropic-prompting] |
 
 **Safety and honesty (15)**

@@ -2,6 +2,16 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-13 (tool-agnostic)
+
+### Changed
+- All skills run in any agent tool that loads `SKILL.md` folders: no one product's internal tool names, skills referred to by bare name, products named only as examples.
+- foss-app-studio 0.8.0: agent-file guidance (github-best-practices, privacy-first-foss) centres on `AGENTS.md` with optional per-tool adapters and deny-only settings; the audit script no longer expects Claude Code files; never-publish patterns also catch ChatGPT and Gemini share links; observe's environment wording is tool-neutral.
+- simple-scripts 0.4.0: each skill ships its own copy of `simple-core.md`, so it works when installed alone.
+- personalization-instructions 0.3.0: covers ChatGPT, Claude, Gemini and coding-agent instruction files equally.
+- flashcard-maker 0.1.3, rag-chunk-prep 0.2.1: tool-neutral wording.
+- README: install with the open `skills` installer for any agent tool, by hand, or through the Claude Code marketplace.
+
 ## 2026-12-13 (token trims)
 
 ### Changed
