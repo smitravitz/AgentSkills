@@ -1,0 +1,8 @@
+{
+  "name": "isolate-first-debugging",
+  "version": "0.1.0",
+  "description": "Use when troubleshooting any bug, error, failing test or broken build: rank likely causes, run the cheapest decisive check first, fix with the smallest diff.",
+  "author": {
+    "name": "smitravitz"
+  }
+}

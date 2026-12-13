@@ -1,0 +1,106 @@
+"""Check the marketplace before it is published.
+
+Run from the repository root:  python3 scripts/check.py
+Exits non-zero and prints each problem it finds.
+"""
+
+import json
+import pathlib
+import re
+import sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+problems = []
+
+# Lines that must never be published: links to AI chat sessions, with their id.
+chat_link = re.compile(
+    r"claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}"
+    r"|session_01[0-9a-z]{8,}"
+    r"|claude-session *: *https?://",
+    re.IGNORECASE,
+)
+
+# Skill names follow the Agent Skills rules: lowercase letters, digits, hyphens.
+skill_name_rule = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+# Every marketplace entry must point at a plugin with a matching manifest.
+marketplace = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())
+listed = set()
+for entry in marketplace["plugins"]:
+    name = entry["name"]
+    listed.add(name)
+    manifest_path = root / entry["source"] / ".claude-plugin" / "plugin.json"
+    if not manifest_path.exists():
+        problems.append(f"{name}: no plugin.json at {manifest_path.relative_to(root)}")
+        continue
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("name") != name:
+        problems.append(f"{name}: plugin.json name is {manifest.get('name')!r}")
+    if not re.match(r"^\d+\.\d+\.\d+$", manifest.get("version", "")):
+        problems.append(f"{name}: plugin.json needs a semantic version")
+
+# Every plugin folder must be listed in the marketplace.
+for folder in sorted((root / "plugins").iterdir()):
+    if folder.is_dir() and folder.name not in listed:
+        problems.append(f"plugins/{folder.name} is not listed in marketplace.json")
+
+# Every SKILL.md needs frontmatter with a valid name that matches its folder.
+for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
+    text = skill_file.read_text()
+    where = skill_file.relative_to(root)
+    if not text.startswith("---\n"):
+        problems.append(f"{where}: missing frontmatter")
+        continue
+    header = text.split("---\n", 2)[1]
+    name_match = re.search(r'^name:\s*"?([^"\n]+)"?\s*$', header, re.MULTILINE)
+    description_match = re.search(r"^description:\s*(.+)$", header, re.MULTILINE)
+    if not name_match or not description_match:
+        problems.append(f"{where}: frontmatter needs name and description")
+        continue
+    name = name_match.group(1)
+    if name != skill_file.parent.name:
+        problems.append(f"{where}: name {name!r} does not match its folder")
+    if not skill_name_rule.match(name) or len(name) > 64:
+        problems.append(f"{where}: name {name!r} breaks the naming rules")
+    if len(description_match.group(1).strip('"')) > 1024:
+        problems.append(f"{where}: description is over 1024 characters")
+
+# Skill text must stay free of personal details: the owner's own handle,
+# home folders and personal email addresses. Credits in manifests and
+# licence files are allowed.
+owner_name = marketplace["owner"]["name"]
+personal_text = re.compile(
+    re.escape(owner_name)
+    + r"|/(Users|home)/[a-z][a-z0-9._-]+/"
+    + r"|C:\\Users\\[A-Za-z]"
+    + r"|[A-Za-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|gmx|aol)\.[a-z]{2,}",
+    re.IGNORECASE,
+)
+skill_files = list(root.glob("plugins/*/skills/**/*")) + list(root.glob("plugins/*/shared/**/*"))
+for path in sorted(skill_files):
+    if not path.is_file() or path.name.upper().startswith("LICENSE"):
+        continue
+    try:
+        text = path.read_text()
+    except UnicodeDecodeError:
+        continue
+    for number, line in enumerate(text.splitlines(), 1):
+        if personal_text.search(line):
+            problems.append(f"{path.relative_to(root)}:{number}: personal detail")
+
+# No tracked text file may carry a chat link.
+for path in root.rglob("*"):
+    if ".git" in path.parts or not path.is_file() or path.name == "check.py":
+        continue
+    try:
+        text = path.read_text()
+    except UnicodeDecodeError:
+        continue
+    for number, line in enumerate(text.splitlines(), 1):
+        if chat_link.search(line):
+            problems.append(f"{path.relative_to(root)}:{number}: chat link")
+
+for problem in problems:
+    print(problem)
+print("OK" if not problems else f"{len(problems)} problem(s)")
+sys.exit(1 if problems else 0)

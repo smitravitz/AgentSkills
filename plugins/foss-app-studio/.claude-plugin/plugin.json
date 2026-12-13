@@ -1,0 +1,21 @@
+{
+  "name": "foss-app-studio",
+  "version": "0.6.0",
+  "description": "Build privacy-first FOSS apps well: test-first development, principled architecture, distinctive UI, project audits, F-Droid-ready privacy hygiene, safe GitHub workflow with agents, and continuous skill improvement.",
+  "author": {
+    "name": "smitravitz"
+  },
+  "license": "See individual skill LICENSE files",
+  "keywords": [
+    "foss",
+    "privacy",
+    "tdd",
+    "architecture",
+    "frontend",
+    "audit",
+    "f-droid",
+    "github",
+    "ci",
+    "git-hooks"
+  ]
+}

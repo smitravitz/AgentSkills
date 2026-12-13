@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Runs on every commit. Blocks a commit message with text from .github/never-publish.txt, and
+# a commit made with any email other than the one this repository allows.
+# Set the allowed email once per clone (setup.sh does it):
+#   git config hooks.allowedEmail "12345+you@users.noreply.github.com"
+
+set -euo pipefail
+
+hooks="$(dirname "$0")"
+
+# 1. The message itself
+bash "$hooks/check-text.sh" "$1" "commit message"
+
+# 2. Who the commit is from
+allowed="$(git config --get hooks.allowedEmail || true)"
+if [[ -z "$allowed" ]]; then
+  echo "Blocked: no allowed email set. Run: bash .githooks/setup.sh" >&2
+  exit 1
+fi
+for who in author committer; do
+  if [[ "$who" == "author" ]]; then
+    ident="$(git var GIT_AUTHOR_IDENT)"
+  else
+    ident="$(git var GIT_COMMITTER_IDENT)"
+  fi
+  email="$(printf '%s' "$ident" | sed -E 's/.*<([^>]*)>.*/\1/')"
+  if [[ "$email" != "$allowed" ]]; then
+    echo "Blocked: the commit's $who email is $email, not $allowed. Run: git config user.email \"$allowed\"" >&2
+    exit 1
+  fi
+done
