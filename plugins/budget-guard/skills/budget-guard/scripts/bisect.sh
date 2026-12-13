@@ -81,13 +81,16 @@ fi
 # --- Bisect ---
 quiet_git bisect start "$bad_id" "$good_id" >>"$log" 2>&1 || { echo "git bisect start failed. Log: $log"; exit 1; }
 quiet_git bisect run "${cmd[@]}" >>"$log" 2>&1
-first_bad="$(grep -o '^[0-9a-f]\{40,64\} is the first bad commit' "$log" | head -n 1 | cut -d' ' -f1)"
+# Each good, bad or skip verdict in the bisect log is one run of the check; add the two
+# end checks above. Newer git quotes the term: "is the first 'bad' commit".
+steps="$(quiet_git bisect log 2>/dev/null | grep -cE '^git bisect (good|bad|skip) ')"
+tested=$(( steps + 2 ))
+first_bad="$(grep -oE "^[0-9a-f]{40,64} is the first '?bad'? commit" "$log" | head -n 1 | cut -d' ' -f1)"
 if [ -z "$first_bad" ]; then
   echo "Bisect did not narrow it to one commit (untestable commits skipped?). Last lines of $log:"
   tail -n 15 "$log"
   exit 1
 fi
-tested=$(( $(grep -c '^running' "$log") + 2 ))
 elapsed=$(( $(date +%s) - started ))
 
 # --- Report, and the focus pack for the model ---

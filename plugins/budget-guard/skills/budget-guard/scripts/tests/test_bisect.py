@@ -73,7 +73,7 @@ class BisectTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(f"change {BROKEN_AT} (", result.stdout)
         tested = int(re.search(r"Ran the check (\d+) times", result.stdout).group(1))
-        self.assertLessEqual(tested, 9)  # log2(40) steps plus the two end checks
+        self.assertTrue(7 <= tested <= 9, tested)  # about log2(40) steps plus the two end checks
         self.assertEqual(git(self.repo, "symbolic-ref", "--short", "HEAD").strip(), "main")
         self.assertEqual(git(self.repo, "status", "--porcelain"), "")
 
