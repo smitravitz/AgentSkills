@@ -206,6 +206,35 @@ brief. Determine type early: open-source → strip and generalise; internal →
 include specifics freely; uncertain → default open-source and let the user
 add internal detail afterwards.
 
+## Group skills for multi-skill plugins
+
+When a plugin bundles two or more skills that are often used together, add
+a group skill named after the plugin (for example `app-studio`,
+`simple-scripts`) that loads them in one command. Build it as a design
+feature, not an afterthought, whenever it lowers token use, which means
+fewer credits spent per task:
+
+- **One load instead of several.** The agent loads the set in its first
+  turn, instead of discovering, triggering and loading each skill over
+  several turns.
+- **Shared rules read once.** When member skills share a file (a core
+  rules file, a glossary), the group skill reads it once and tells the
+  member skills to skip their own read.
+- **Only what the task needs.** The group skill names the condition for
+  each member and skips the rest, so unneeded skills cost nothing.
+
+Weigh the cost: every installed skill's description is read in every
+session, so a group skill adds fixed overhead. Keep its description short
+and narrow (explicit invocation, or "use the whole toolkit"), so it never
+competes with its members for ordinary requests. Skip the group skill when
+the members are rarely used together or share nothing; then it only adds
+overhead.
+
+A group skill's body: (1) the load order, with the condition for each
+member; (2) a one-line report of what loaded and what was skipped, with
+the reason; (3) the work order and which skill wins where two disagree.
+Fall back to bare skill names when plugin-prefixed names aren't available.
+
 ## Principle Propagation
 
 When an observation's Principle applies to skills in general, log it with
