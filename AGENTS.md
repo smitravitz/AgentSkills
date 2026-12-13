@@ -43,4 +43,4 @@ python3 scripts/check.py
 claude plugin validate .    # where Claude Code is installed
 ```
 
-Both must pass. Then re-read every changed line against "Public-facing content" above: the checker catches known patterns, not every personal detail.
+All must pass. Then re-read every changed line against "Public-facing content" above: the checker catches known patterns, not every personal detail.
