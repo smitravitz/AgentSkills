@@ -10,18 +10,19 @@ load in the first turn, before writing any code.
 
 ## 1. Load the rules
 
-1. Read `../../shared/simple-core.md` (relative to this skill's base directory). It holds the
+1. Read `references/simple-core.md`. It holds the
    rules every language shares. Read it once here: when a language skill below asks for it
    again, it is already loaded, so skip that read.
-2. Load each language skill the task needs, with the Skill tool:
-   - `simple-scripts:bash-simple` for shell (`.sh`) scripts, cron jobs and one-liners;
-   - `simple-scripts:python-simple` for Python scripts;
-   - `simple-scripts:html-simple` for a self-contained page that opens offline.
+2. Load each language skill the task needs (with the agent tool's skill loader, or by reading
+   its `SKILL.md` where there is none):
+   - `bash-simple` for shell (`.sh`) scripts, cron jobs and one-liners;
+   - `python-simple` for Python scripts;
+   - `html-simple` for a self-contained page that opens offline.
    If the task names no language, pick the one that clearly fits best, say which in one line,
    and load only that one.
 
-If the plugin-prefixed names are not available, call the skills by their bare names
-(`bash-simple`, `python-simple`, `html-simple`).
+Where a tool namespaces skills by plugin, use the prefixed names (`simple-scripts:bash-simple`
+and so on).
 
 ## 2. Say what loaded
 
