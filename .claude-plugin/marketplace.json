@@ -101,6 +101,27 @@
       ]
     },
     {
+      "name": "budget-guard",
+      "source": "./plugins/budget-guard",
+      "version": "0.1.0",
+      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no tool calls or runs that cannot change the answer, no padded replies.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "productivity",
+      "tags": [
+        "token-efficiency",
+        "scope-control"
+      ],
+      "keywords": [
+        "tokens",
+        "cost",
+        "scope",
+        "context",
+        "efficiency"
+      ]
+    },
+    {
       "name": "click",
       "source": "./plugins/click",
       "version": "0.1.1",

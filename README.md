@@ -48,6 +48,7 @@ The agent answers with the concept's core mental model, its real terminology and
 | [dev-workflow](plugins/dev-workflow) | 0.1.0 | `dev-workflow`, `github-best-practices`, `improve-project`, `tdd`, `isolate-first-debugging` | Coding practice for any repository: safe GitHub workflow with agents, audits, test-first changes, isolate-first debugging. `dev-workflow` loads what a task needs. |
 | [skill-workshop](plugins/skill-workshop) | 0.1.0 | `observe`, `personalization-instructions` | Improve how agents are set up: skills that learn from work sessions, and instructions for any assistant. |
 | [simple-scripts](plugins/simple-scripts) | 0.4.0 | `simple-scripts`, `bash-simple`, `python-simple`, `html-simple` | Bash, Python and offline HTML written to be simple to read. `simple-scripts` loads the shared rules once, then the languages a task needs. |
+| [budget-guard](plugins/budget-guard) | 0.1.0 | `budget-guard` | Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies. |
 | [click](plugins/click) | 0.1.1 | `click` | Make a technical concept click: core mental model, real terms, a minimal trace. |
 | [proof-writer-ai](plugins/proof-writer-ai) | 0.2.0 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
 | [rag-chunk-prep](plugins/rag-chunk-prep) | 0.2.1 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
