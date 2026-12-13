@@ -14,7 +14,7 @@ Turn source files into chunks that each make sense on their own, so retrieval fi
 3. **Make every record self-contained (flatten).** Repeat the parent context that gives a record its meaning (region, product, version). A chunk must answer "what is this about?" without its neighbours.
 4. **Expand acronyms on first use in *each* chunk:** `FOSS (Free and Open-Source Software)`. Keep the short form too. Vector search matches the meaning and keyword search (BM25) matches the exact token.
 5. **Keep each chunk smaller than the downstream chunker's overlap,** so a sliding window can never cut it in half (see Platform settings).
-6. **Prefer structure over LLM-written context.** Anthropic-style per-chunk generated context (Contextual Retrieval) reported 35-49% fewer retrieval failures on fixed windows, but in the independent ablation, structure-aligned chunks with heading paths beat it. Spend LLM budget on recovering structure (adding headings to flat text) first. Add generated context only to chunks that can't carry a real breadcrumb.
+6. **Prefer structure over LLM-written context.** Per-chunk generated context (Contextual Retrieval, published by Anthropic) reported 35-49% fewer retrieval failures on fixed windows, but in the independent ablation, structure-aligned chunks with heading paths beat it. Spend LLM budget on recovering structure (adding headings to flat text) first. Add generated context only to chunks that can't carry a real breadcrumb.
 
 ## Content-type playbook
 

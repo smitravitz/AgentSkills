@@ -10,7 +10,7 @@ Each one has a detection cue → a fix.
   always-read layer. Cue: a numbered procedure, a long list of facts. → Move
   it to a skill or project.
 - **Project bleed**: rules for one repo or client sit at account level. Cue:
-  a repo name, client name or file path. → Move to that project or its `CLAUDE.md`.
+  a repo name, client name or file path. → Move to that project or its `AGENTS.md`.
 - **Sediment**: content that has gone stale. Cue: past dates, "currently",
   finished work, retired model names, "Settings → Profile". → Delete or
   update it.
@@ -26,7 +26,7 @@ Each one has a detection cue → a fix.
   concrete reference point.
 - **Assumed fact**: "I'm a developer" expected to change every answer. → State
   the behavior as an "Always…" rule (R2).
-- **Persona trap**: a name, companion role or ritual for Claude to keep up.
+- **Persona trap**: a name, companion role or ritual for the assistant to keep up.
   → Remove it; describe the behavior wanted instead.
 - **Flattery switch**: "never criticize", "always agree". → Remove it (R2).
 - **Duplicate drift**: the same rule worded differently in two layers. →

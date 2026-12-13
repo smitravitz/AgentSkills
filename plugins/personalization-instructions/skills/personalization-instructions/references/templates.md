@@ -19,5 +19,5 @@ serves) · Rules (only ones that change most chats) · Files (each with when to
 open it) · Defaults (format, length and finish line for the task it repeats
 most). [ai-setup-audit]
 
-**Memory items:** one stable fact per line, no instructions to Claude, no
+**Memory items:** one stable fact per line, no instructions to the assistant, no
 dates that will go stale.

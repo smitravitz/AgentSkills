@@ -24,7 +24,7 @@ If none fits, name the type in your own words, pick the nearest row, and say wha
 
 ## Phase 1 — Recon
 
-- Read `README`, `CLAUDE.md`/`AGENTS.md`, `CONTRIBUTING`, root configs, CI config and the directory structure.
+- Read `README`, `AGENTS.md` and any tool-specific agent file, `CONTRIBUTING`, root configs, CI config and the directory structure.
 - Find the exact **build / test / lint / typecheck commands**: they go into every plan as verification gates. No working verification command is often finding #1, and it precedes risky plans.
 - Note conventions (style, naming, layout, error handling, state). Plans tell the executor to match them, with an exemplar.
 - **Read intent and design docs where they exist**: ADRs (`docs/adr/`, `docs/decisions/`), PRDs/specs, `CONTEXT.md` (domain vocabulary), `DESIGN.md`, `PRODUCT.md`, privacy budgets such as `privacy.toml`. A tradeoff an ADR records is settled, not a finding, unless the code has drifted from it (drift is a finding). Use the documented vocabulary everywhere.

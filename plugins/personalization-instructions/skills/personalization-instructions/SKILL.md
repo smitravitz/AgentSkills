@@ -1,6 +1,6 @@
 ---
 name: "personalization-instructions"
-description: "Write or audit personalization instructions (Instructions for Claude, custom instructions, project instructions, memory, CLAUDE.md) with a scored rubric, and suggest unused features. Use to set up, fix or review them."
+description: "Write or audit personalization instructions (account-level custom instructions, project instructions, memory, AGENTS.md or CLAUDE.md, for any AI assistant) with a scored rubric, and suggest unused features. Use to set up, fix or review them."
 ---
 
 # Personalization instructions standard
@@ -19,14 +19,17 @@ only at the step that names it:
 | R6 | `references/templates.md` | Drafting new instructions |
 | R7 | `references/sources.md` | Citing or re-verifying a source |
 
-**Also called:** Instructions for Claude (current claude.ai name), personal
-preferences, profile preferences, custom instructions (ChatGPT), Saved Info or
-Gem instructions (Gemini), system prompt, `~/.claude/CLAUDE.md` (Claude Code).
+**Also called:** custom instructions (ChatGPT), Instructions for Claude or
+personal preferences (Claude), Saved Info or Gem instructions (Gemini),
+system prompt, and for coding agents an instruction file such as `AGENTS.md`
+or a tool-specific one (`CLAUDE.md`, `GEMINI.md` and the like). The
+workflow is the same for every assistant; only the names and menu paths
+differ.
 
 ## Step 0 — Pick a mode
 
 - **generate**: the user has no instructions yet, wants them rewritten from
-  scratch, or is porting them from another assistant (ChatGPT, Gemini).
+  scratch, or is porting them from another assistant.
 - **review**: instructions exist and the user wants them audited, tightened,
   fixed because they're being ignored, or checked for missed opportunities.
 
@@ -37,15 +40,17 @@ review first, then apply the fixes.
 ## Step 1 — Collect every layer
 
 Build an inventory before judging anything. Rules interact across layers, and
-most "Claude ignores my instruction" problems come from a different layer.
+most "the assistant ignores my instruction" problems come from a different
+layer. Find where each layer lives in the user's assistant (Step 1c); the
+layers themselves are much the same everywhere:
 
-| Layer | Where it lives | Scope |
+| Layer | Examples | Scope |
 |---|---|---|
-| Account instructions | Settings → Your Claude → Instructions for Claude | Every chat, and Cowork |
-| Project instructions | Inside one project | Chats in that project |
-| Memory | Settings memory toggle; saved memory items | Every chat while on |
-| Skills (incl. old Styles) | Customize → Skills | Loaded only when a task matches |
-| Claude Code | `~/.claude/CLAUDE.md`, project `CLAUDE.md`, `.claude/rules/`, hooks, `settings.json` | Coding sessions |
+| Account instructions | ChatGPT custom instructions; Claude's Instructions for Claude; Gemini Saved Info | Every chat |
+| Project instructions | ChatGPT and Claude projects; Gemini Gems | Chats in that project |
+| Memory | Saved memories, where the assistant has them | Every chat while on |
+| Skills | `SKILL.md` folders, in assistants and agent tools that load them | Loaded only when a task matches |
+| Coding-agent files | A user-level instruction file, the repository's `AGENTS.md` (or a tool-specific file such as `CLAUDE.md`), path-scoped rules, permission settings, hooks | Coding sessions |
 
 How to get each layer:
 - If the account instructions are already visible in your context (a
@@ -54,7 +59,7 @@ How to get each layer:
 - If memory tools are available, list memory and read any preferences file.
   Otherwise ask what memory holds, or skip it and say so.
 - Ask for project instructions only when the problem is project-specific.
-- Ask one question: "What does Claude get wrong, or what do you keep
+- Ask one question: "What does the assistant get wrong, or what do you keep
   repeating?" The answer decides what to look at first.
 
 ## Step 1b — Style of your own output
@@ -68,7 +73,7 @@ never justifies leaving out a ★ finding.
 
 Product names, menu paths and features change month to month. Before you name
 a menu path or recommend a feature, search the vendor's help center
-(support.claude.com for Claude) and use what it says now. When a feature can't
+(for example support.claude.com, help.openai.com or support.google.com) and use what it says now. When a feature can't
 be confirmed, mark it 🔴 and tell the user to check that it's available.
 
 ## Step 2a — Generate
@@ -92,7 +97,7 @@ be confirmed, mark it 🔴 and tell the user to check that it's available.
    layers for duplication, conflict and drift.
 2. Name each finding by its rubric item or **R4** anti-pattern.
 3. Rewrite. Account layers and memory should shrink; anything that moves
-   leaves a one-line pointer behind only if Claude needs it to find the
+   leaves a one-line pointer behind only if the assistant needs it to find the
    new home.
 4. **💡 Opportunities (required, never skipped):** go through the **R5**
    catalog against the inventory. Suggest 3–5 features or ideas the user
@@ -111,13 +116,13 @@ that overtrigger.
 
 ## Step 4 — Apply
 
-- Claude cannot change Settings. Give each layer as its own copy block, with
+- You cannot change the user's account settings. Give each layer as its own copy block, with
   any guesses listed under it for the user to confirm.
 - Memory changes: list them and apply each only after the user approves it,
   one at a time.
-- Files (`CLAUDE.md`, a skill): show the diff and write only after approval.
+- Files (`AGENTS.md`, `CLAUDE.md`, a skill): show the diff and write only after approval.
 - **Cross-surface sync:** the same rule in several places (account
-  instructions, memory, `~/.claude/CLAUDE.md`) must say the same thing.
+  instructions, memory, a coding agent's user-level instruction file) must say the same thing.
   Drift is a finding. Prefer one home plus pointers.
 
 ## Output (review report)
@@ -127,7 +132,7 @@ that overtrigger.
    rubric item or anti-pattern, with a one-line reason.
 3. **Rewritten account instructions**: one copy block, guesses listed below it.
 4. **Moves**: a checklist of lines to move to a project, skill, memory or
-   `CLAUDE.md`, or to delete.
+   agent instruction file, or to delete.
 5. **💡 Opportunities**: 3–5 items, each laid out as evidence → suggestion →
    where to set it → ready line.
 6. **Tests**: 3 messages with pass criteria.

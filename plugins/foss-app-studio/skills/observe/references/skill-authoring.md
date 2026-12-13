@@ -128,9 +128,10 @@ in layers so any one catches what others miss:
 
 ## Editing skills — always start from the live file
 
-1. The live file is the authoritative source: in Claude Code,
-   `~/.claude/skills/{skill}/SKILL.md`; in Cowork, a read-only mount at
-   `.claude/skills/{skill}/SKILL.md` (writes fail with EROFS by design).
+1. The live file is the authoritative source: the installed copy in the
+   agent tool's skills folder (e.g. `~/.agents/skills/{skill}/SKILL.md`,
+   `~/.claude/skills/{skill}/SKILL.md`). Some desktop agents mount it
+   read-only (writes fail with EROFS by design).
    Do not edit skill files in place, in any environment — staging-only is
    what keeps the autonomous review safe.
 2. Always base edits on a fresh read of the live file — never a workspace
@@ -145,7 +146,7 @@ in layers so any one catches what others miss:
    skill directory (SKILL.md plus references/, scripts/, assets/ where
    present), never SKILL.md alone — and present it for review and
    installation; nothing goes live until the user installs it. Where no
-   presentation/upload tool exists (e.g. Claude Code CLI), present the
+   presentation/upload tool exists (e.g. a terminal agent), present the
    staged path and a change summary in chat instead; staging-only applies
    in every environment — it's the review loop's safety property, not a
    filesystem constraint. For any

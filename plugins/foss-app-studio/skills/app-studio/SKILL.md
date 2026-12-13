@@ -5,29 +5,30 @@ description: "Run the whole foss-app-studio toolkit on one app task in a single 
 
 # App Studio
 
-Load the toolkit's skills with the Skill tool, in the order below, then do the user's task with
+Load the toolkit's skills in the order below (with the agent tool's skill loader, or by
+reading each skill's `SKILL.md` where there is none), then do the user's task with
 all of them in force. Each skill's own rules still govern its part of the work. Run every load
 in the first turn, before reading code or making changes.
 
 ## 1. Load the skills
 
-1. `foss-app-studio:observe` — always, first.
-2. `foss-app-studio:github-best-practices` — always. It governs branches, commits, hooks, CI,
+1. `observe` — always, first.
+2. `github-best-practices` — always. It governs branches, commits, hooks, CI,
    secrets and what may be published, for every task in a repository.
-3. `foss-app-studio:improve-project` — always. Because it runs alongside an implementing skill,
+3. `improve-project` — always. Because it runs alongside an implementing skill,
    it runs in its survey mode when the request asks for changes; on a pure review request it
    runs normally. Pass the request's intent on as its mode word: "what's next", "roadmap" or
    "features" → `next`; "review my branch" → `review`; "architecture" → `architecture`.
-4. `foss-app-studio:app-architect` — when the task changes or adds code.
-5. `foss-app-studio:tdd` — when the task changes or adds code.
-6. `foss-app-studio:frontend-design` — when the task builds or reshapes UI.
-7. `foss-app-studio:privacy-first-foss` — only when the repository has a `privacy.toml` at its
+4. `app-architect` — when the task changes or adds code.
+5. `tdd` — when the task changes or adds code.
+6. `frontend-design` — when the task builds or reshapes UI.
+7. `privacy-first-foss` — only when the repository has a `privacy.toml` at its
    root, or the request uses privacy-centric terms (privacy, FOSS, F-Droid, open source,
    trackers, telemetry, data exfiltration, anti-features, reproducible builds, de-Googled,
    offline-first, or the licences of bundled data, fonts or assets). Otherwise skip it.
 
-If the plugin-prefixed names are not available, call the skills by their bare names (`observe`,
-`github-best-practices`, `improve-project`, and so on).
+Where a tool namespaces skills by plugin, use the prefixed names (`foss-app-studio:observe`,
+`foss-app-studio:github-best-practices`, and so on).
 
 ## 2. Say what loaded
 
