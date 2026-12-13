@@ -39,7 +39,8 @@ Every skill must work for a stranger who has never met the author. Before adding
 
 ```
 python3 scripts/check.py
+(cd plugins/<plugin>/skills/<skill> && python3 -m unittest discover -s scripts/tests)   # skills with script tests
 claude plugin validate .    # where Claude Code is installed
 ```
 
-Both must pass. Then re-read every changed line against "Public-facing content" above: the checker catches known patterns, not every personal detail.
+All must pass. Then re-read every changed line against "Public-facing content" above: the checker catches known patterns, not every personal detail.

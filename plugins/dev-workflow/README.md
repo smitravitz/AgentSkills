@@ -18,6 +18,8 @@ Day-to-day coding practice for any repository, with or without AI agents.
 | `improve-project` | Audit a project read-only and write executable improvement plans |
 | `tdd` | Build features or fix bugs test-first (red-green-refactor) |
 | `isolate-first-debugging` | Rank likely causes, run the cheapest decisive check first, fix with the smallest diff |
+| `pr-description` | Write a pull request title and short bullet description from the branch's commits and diff |
+| `release-ready` | Scan for what must not be published, then bump the version, add the changelog entry and prepare the tag |
 
 ## Licenses
 `improve-project` adapts three MIT-licensed skills (see its LICENSE.txt); `tdd` adapts an MIT-licensed skill (see the notice at the end of its SKILL.md).

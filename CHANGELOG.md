@@ -5,7 +5,15 @@ Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepacha
 ## 2026-12-13 (budget-guard)
 
 ### Added
-- budget-guard 0.1.0: `budget-guard` skill, with a short always-on block for standing instructions.
+- budget-guard 0.1.0: `budget-guard` skill, with a short always-on block for standing instructions, and `handoff-note` for compact handoffs between sessions. No group skill: the two are rarely loaded together.
+- dev-workflow 0.2.0: `pr-description` and `release-ready` (a public-readiness scan script, then version bump, changelog and tag); the `dev-workflow` group loads each skill only at the step that uses it.
+- proof-writer-ai 0.2.1 and rag-chunk-prep 0.2.2: unit tests for their scripts, run in CI.
+
+### Changed
+- foss-app-studio 0.10.0: `app-studio` loads `budget-guard` first and every other skill only at the step that needs it.
+
+### Fixed
+- rag-chunk-prep 0.2.2: split chunks now budget for their breadcrumb, so every chunk stays within `--max-tokens`.
 
 ## 2026-12-13 (plugin reclustering)
 

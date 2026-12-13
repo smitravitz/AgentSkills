@@ -8,7 +8,7 @@
     {
       "name": "foss-app-studio",
       "source": "./plugins/foss-app-studio",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene, an offline flashcard-game recipe, and app-studio, which runs the whole toolkit with the dev-workflow and skill-workshop plugins.",
       "author": {
         "name": "smitravitz"
@@ -34,8 +34,8 @@
     {
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
-      "version": "0.1.0",
-      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development and isolate-first debugging, with dev-workflow to load them together.",
+      "version": "0.2.0",
+      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, PR descriptions and release prep, with dev-workflow to load them together.",
       "author": {
         "name": "smitravitz"
       },
@@ -104,7 +104,7 @@
       "name": "budget-guard",
       "source": "./plugins/budget-guard",
       "version": "0.1.0",
-      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no tool calls or runs that cannot change the answer, no padded replies.",
+      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, and compact handoff notes between sessions.",
       "author": {
         "name": "smitravitz"
       },
@@ -138,7 +138,7 @@
     {
       "name": "proof-writer-ai",
       "source": "./plugins/proof-writer-ai",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Writes rigorous, machine-readable mathematical proofs and model specifications built for other AI models to consume, verify, and extend: stable IDs, a YAML dependency manifest, status and confidence labels on every fact, and reproducible check scripts.",
       "author": {
         "name": "smitravitz"
@@ -152,7 +152,7 @@
     {
       "name": "rag-chunk-prep",
       "source": "./plugins/rag-chunk-prep",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to any RAG (retrieval-augmented generation) index, such as Azure AI Foundry, Azure AI Search or another vector store.",
       "author": {
         "name": "smitravitz"

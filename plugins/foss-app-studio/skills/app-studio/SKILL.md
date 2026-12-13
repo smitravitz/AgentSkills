@@ -5,40 +5,49 @@ description: "Run the whole app-building toolkit on one app task in a single com
 
 # App Studio
 
-Load the toolkit's skills in the order below (with the agent tool's skill loader, or by
-reading each skill's `SKILL.md` where there is none), then do the user's task with
-all of them in force. Each skill's own rules still govern its part of the work. Run every load
-in the first turn, before reading code or making changes.
+Load the toolkit's skills (with the agent tool's skill loader, or by reading each skill's
+`SKILL.md` where there is none), then do the user's task with them in force. Each skill's own
+rules still govern its part of the work. Every load costs context, so load `budget-guard`
+first, the always-on skills next, and every other skill only when its step in the work order
+starts and the task needs it. A skill for a step the task never reaches is never loaded.
 
 ## 1. Load the skills
 
-1. `observe` — always, first.
-2. `github-best-practices` — always. It governs branches, commits, hooks, CI,
-   secrets and what may be published, for every task in a repository.
-3. `improve-project` — always. Because it runs alongside an implementing skill,
-   it runs in its survey mode when the request asks for changes; on a pure review request it
-   runs normally. Pass the request's intent on as its mode word: "what's next", "roadmap" or
+Always, in the first turn:
+
+1. `budget-guard` — first. It keeps every later step to the task's scope.
+2. `observe`.
+3. `github-best-practices`. It governs branches, commits, hooks, CI, secrets and what may be
+   published, for every task in a repository.
+
+At the step that needs them:
+
+4. `improve-project` — at the survey step, when the task touches code not yet read this
+   session or the request is a review. Skip it for a small change with a known location.
+   Alongside an implementing skill it runs in its survey mode; on a pure review request it runs
+   normally. Pass the request's intent on as its mode word: "what's next", "roadmap" or
    "features" → `next`; "review my branch" → `review`; "architecture" → `architecture`.
-4. `app-architect` — when the task changes or adds code.
-5. `tdd` — when the task changes or adds code.
-6. `frontend-design` — when the task builds or reshapes UI.
-7. `privacy-first-foss` — only when the repository has a `privacy.toml` at its
-   root, or the request uses privacy-centric terms (privacy, FOSS, F-Droid, open source,
+5. `app-architect` — at the placing step, when the task changes or adds code.
+6. `tdd` — at the build step, when the task changes or adds code.
+7. `frontend-design` — at the UI step, when the task builds or reshapes UI.
+8. `privacy-first-foss` — at the privacy step, only when the repository has a `privacy.toml`
+   at its root, or the request uses privacy-centric terms (privacy, FOSS, F-Droid, open source,
    trackers, telemetry, data exfiltration, anti-features, reproducible builds, de-Googled,
    offline-first, or the licences of bundled data, fonts or assets). Otherwise skip it.
 
 `app-architect`, `frontend-design` and `privacy-first-foss` ship in the foss-app-studio plugin;
 `github-best-practices`, `improve-project` and `tdd` in dev-workflow; `observe` in
-skill-workshop. Where a tool namespaces skills by plugin, use the prefixed names
+skill-workshop; `budget-guard` in budget-guard. Where a tool namespaces skills by plugin, use the prefixed names
 (`dev-workflow:tdd`, `skill-workshop:observe`, and so on). If a skill isn't installed, say which
 plugin provides it and carry on with the rest.
 
-## 2. Say what loaded
+## 2. Say what loads
 
-In one line before starting work, list the skills that loaded and any that were skipped with
-the reason, e.g. "Loaded observe, github-best-practices, improve-project (survey),
-app-architect, tdd. Skipped frontend-design (no UI change) and privacy-first-foss (no
-privacy.toml or privacy request)." The user can then add a skipped one by asking.
+In one line before starting work, list the skills loaded now, those planned for later steps,
+and any skipped with the reason, e.g. "Loaded budget-guard, observe, github-best-practices.
+Later: app-architect, tdd. Skipped improve-project (known one-file change), frontend-design (no
+UI change) and privacy-first-foss (no privacy.toml or privacy request)." The user can then add a
+skipped one by asking.
 
 ## 3. Work order
 

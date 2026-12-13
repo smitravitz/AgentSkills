@@ -1,14 +1,14 @@
 ---
 name: "dev-workflow"
-description: "Run the whole dev-workflow toolkit on one coding task in a single command: safe GitHub workflow, a survey of the code it touches, test-first changes, and isolate-first debugging when something is broken. Use only when the user invokes /dev-workflow, or asks for the whole dev workflow or all the dev-workflow skills."
+description: "Run the whole dev-workflow toolkit on one coding task in a single command: safe GitHub workflow, a survey of the code it touches, test-first changes, isolate-first debugging, PR text and release prep. Use only when the user invokes /dev-workflow, or asks for the whole dev workflow or all the dev-workflow skills."
 ---
 
 # Dev Workflow
 
 Load the skills below (with the agent tool's skill loader, or by reading each skill's
 `SKILL.md` where there is none), then do the user's task with them in force. Each skill's own
-rules govern its part of the work. Run every load in the first turn, before reading code or
-making changes, and load only the ones the task needs.
+rules govern its part of the work. Load only the ones the task needs, each when its step in the
+work order starts, so skills for later steps cost nothing if the task ends early.
 
 ## 1. Load the skills
 
@@ -20,6 +20,9 @@ making changes, and load only the ones the task needs.
 3. `tdd`: when the task adds or changes behaviour.
 4. `isolate-first-debugging`: when the task starts from a bug, an error, a failing test or a
    broken build.
+5. `pr-description`: when the task ends in a pull request, at the ship step.
+6. `release-ready`: when the task is a release, a version bump, a tag, or making a repository
+   public.
 
 Where a tool namespaces skills by plugin, use the prefixed names (`dev-workflow:tdd` and so on).
 
@@ -38,7 +41,8 @@ improve-project (a one-line fix with a known cause)."
    regression test becomes tdd's first red test.
 4. Build test-first with tdd.
 5. Ship: github-best-practices' loop: commit, push the branch, check CI, hand over the
-   pull-request link.
+   pull-request link with pr-description's text.
+6. Release, when asked: release-ready's scan, then the version bump, changelog and tag.
 
 When two skills disagree, the more specific one wins for its own area: tdd for how tests are
 written, isolate-first-debugging for how a bug is diagnosed, github-best-practices for
