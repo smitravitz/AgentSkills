@@ -17,6 +17,13 @@ jobs:
           fetch-depth: 0
       - name: Check manifests, skills and files
         run: python3 scripts/check.py
+      - name: Run skill script tests
+        run: |
+          pip install --quiet pyyaml
+          for tests in plugins/*/skills/*/scripts/tests; do
+            echo "== $tests"
+            (cd "$tests/../.." && python3 -m unittest discover -s scripts/tests) || exit 1
+          done
       - name: Check commit messages for chat links
         run: |
           pattern='claude-session *: *https?://|claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}|session_01[0-9a-z]{8,}|chatgpt\.com/(share|c)/[a-z0-9-]{6,}|gemini\.google\.com/(share|app)/[a-z0-9]{6,}|g\.co/gemini/share/[a-z0-9]{6,}'

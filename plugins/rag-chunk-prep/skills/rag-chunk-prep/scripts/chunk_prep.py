@@ -194,8 +194,13 @@ def markdown_to_chunks(text, document_title):
 
 def split_oversized(chunk, max_tokens):
     body = "\n".join(chunk["lines"])
-    if estimate_tokens(body) <= max_tokens:
+    breadcrumb = " > ".join(chunk["path"])
+    if estimate_tokens(f"{breadcrumb}\n{body}") <= max_tokens:
         return [chunk]
+
+    # Every piece repeats the breadcrumb plus a "part N of M" label, so budget for that.
+    label = f"{breadcrumb} > part 999 of 999\n"
+    max_tokens = max(1, max_tokens - estimate_tokens(label))
 
     # Prefer blank-line paragraphs; fall back to single lines.
     pieces = re.split(r"\n\s*\n", body)
