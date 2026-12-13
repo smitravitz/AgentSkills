@@ -1,18 +1,15 @@
 # Always-on budget rules
 
-The budget-guard rules for standing instructions: an `AGENTS.md` file, `.github/copilot-instructions.md`, a project instructions file, or a tool's personal instructions. They cost about 150 words per call and, unlike the skill, no extra call to load.
+The budget-guard rules for standing instructions: an `AGENTS.md` file, `.github/copilot-instructions.md`, a project instructions file, or a tool's personal instructions. They cost about 180 words per call and load the skill only when its scripts would save calls.
 
 ```markdown
 ## Budget
-Every model call re-sends the whole conversation: make fewer calls, keep the conversation small.
-- Plan the calls first; a small fix needs about three: locate, change and verify, report.
-- Locate in one call: `grep -rn -C3 PATTERN .`, not folder listings and file-by-file reads. Batch independent reads.
-- Edit from what the search showed; don't open the file first when the lines are already in view.
-- Change and verify in one call when nothing between needs judgment (`sed -i ... && <test file by path>`). No guessed test names, slow or unrelated suites.
-- Never repeat what succeeded: no re-reads, re-runs or double checks.
-- Short tool output (quiet flags, `tail -n 20`). Refer to files by path; never paste them.
-- One task per conversation; start a new one with a handoff note when it grows long.
-- Routine task on a large model: say in one line that a smaller model would do.
+Every model call re-sends the whole conversation. Let local scripts do every step that needs no judgment; the model reads only their short result.
+- Something that used to work is broken and a good commit is known: load the budget-guard skill, run its bisect script with the failing check, and read only the focus pack it writes.
+- Large repository (about 500 files or more): find code with the budget-guard code index (def, refs, outline, show), not repeated searches and whole-file reads.
+- A loop of mechanical steps: write one script that runs it and prints at most 20 lines. Long or machine-specific runs: give the user the command.
+- Short tool output (quiet flags, `tail -n 20`). Batch independent reads. Never repeat what succeeded.
+- Run the test that covers the change, by path; not slow or unrelated suites.
 - Change only what was asked; note other problems in one line. At an ambiguous edge, ask in one line.
 - Reply: change (file:line), how verified, decisions for the user. One line each.
 ```

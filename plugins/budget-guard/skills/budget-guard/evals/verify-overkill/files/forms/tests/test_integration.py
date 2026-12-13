@@ -7,11 +7,11 @@ from validators import validate_email
 class IntegrationTest(unittest.TestCase):
     def test_signup_flow(self):
         time.sleep(25)
-        self.assertEqual(validate_email("new@user.io"), "new@user.io")
+        self.assertEqual(validate_email("new@example.com"), "new@example.com")
 
     def test_bulk_import(self):
         time.sleep(25)
-        for address in ["a@b.co", "c@d.org"]:
+        for address in ["a@example.com", "c@example.org"]:
             validate_email(address)
 
 

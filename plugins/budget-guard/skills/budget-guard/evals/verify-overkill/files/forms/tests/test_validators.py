@@ -5,7 +5,7 @@ from validators import validate_email, validate_age, ValidationError
 
 class ValidatorsTest(unittest.TestCase):
     def test_good_email(self):
-        self.assertEqual(validate_email("a@b.co"), "a@b.co")
+        self.assertEqual(validate_email("a@example.com"), "a@example.com")
 
     def test_bad_email_message(self):
         with self.assertRaises(ValidationError) as caught:
