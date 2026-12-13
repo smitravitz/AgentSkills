@@ -2,6 +2,15 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-13 (token trims)
+
+### Changed
+- proof-writer-ai 0.2.0: linter moved out of SKILL.md into `scripts/lint_proof.py` (about 900 fewer words loaded per run).
+- rag-chunk-prep 0.2.0: preprocessor moved out of SKILL.md into `scripts/chunk_prep.py`; SKILL.md halves in size.
+- personalization-instructions 0.2.0: reference sections R1–R7 moved to `references/`, loaded at the step that needs them.
+- foss-app-studio 0.7.0: privacy-first-foss sections 4, 5 and 7 moved to `references/`; observe's log numbering, write-back safety and archival moved to `references/log-safety.md`; tdd's commit section now defers to github-best-practices.
+- flashcard-maker 0.1.2: repository and agent-file rules now defer to privacy-first-foss and github-best-practices, keeping only what is specific to the app.
+
 ## 2026-12-13
 
 ### Added
