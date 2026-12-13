@@ -8,8 +8,8 @@
     {
       "name": "foss-app-studio",
       "source": "./plugins/foss-app-studio",
-      "version": "0.8.0",
-      "description": "Build privacy-first FOSS apps well: test-first development, principled architecture, distinctive UI, project audits, F-Droid-ready privacy hygiene, safe GitHub workflow with agents, and continuous skill improvement.",
+      "version": "0.9.0",
+      "description": "Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene, an offline flashcard-game recipe, and app-studio, which runs the whole toolkit with the dev-workflow and skill-workshop plugins.",
       "author": {
         "name": "smitravitz"
       },
@@ -17,14 +17,10 @@
       "keywords": [
         "foss",
         "privacy",
-        "tdd",
         "architecture",
         "frontend",
-        "audit",
         "f-droid",
-        "github",
-        "ci",
-        "git-hooks"
+        "offline-first"
       ],
       "category": "development",
       "tags": [
@@ -33,6 +29,53 @@
         "tdd",
         "architecture",
         "github"
+      ]
+    },
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/dev-workflow",
+      "version": "0.1.0",
+      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development and isolate-first debugging, with dev-workflow to load them together.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "license": "See individual skill LICENSE files",
+      "keywords": [
+        "github",
+        "ci",
+        "git-hooks",
+        "tdd",
+        "debugging",
+        "audit"
+      ],
+      "category": "development",
+      "tags": [
+        "github",
+        "tdd",
+        "debugging",
+        "audit"
+      ]
+    },
+    {
+      "name": "skill-workshop",
+      "source": "./plugins/skill-workshop",
+      "version": "0.1.0",
+      "description": "Improve how agents are set up: observe work sessions for skill improvements, and write or audit personalization instructions for any assistant.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "license": "See individual skill LICENSE files",
+      "keywords": [
+        "skills",
+        "custom-instructions",
+        "agents-md",
+        "memory"
+      ],
+      "category": "productivity",
+      "tags": [
+        "skills",
+        "instructions",
+        "memory"
       ]
     },
     {
@@ -58,19 +101,6 @@
       ]
     },
     {
-      "name": "isolate-first-debugging",
-      "source": "./plugins/isolate-first-debugging",
-      "version": "0.1.0",
-      "description": "Use when troubleshooting any bug, error, failing test or broken build: rank likely causes, run the cheapest decisive check first, fix with the smallest diff.",
-      "author": {
-        "name": "smitravitz"
-      },
-      "category": "development",
-      "tags": [
-        "debugging"
-      ]
-    },
-    {
       "name": "click",
       "source": "./plugins/click",
       "version": "0.1.1",
@@ -82,36 +112,6 @@
       "tags": [
         "explanations",
         "mental-models"
-      ]
-    },
-    {
-      "name": "flashcard-maker",
-      "source": "./plugins/flashcard-maker",
-      "version": "0.1.3",
-      "description": "Build an offline Anki-style typed-recall flashcard game: category decks, autocomplete, timer vs personal best, mastery map, medals, mix-ups deck, history, share card. Use for flashcard/quiz apps.",
-      "author": {
-        "name": "smitravitz"
-      },
-      "category": "learning",
-      "tags": [
-        "flashcards",
-        "quiz",
-        "offline"
-      ]
-    },
-    {
-      "name": "personalization-instructions",
-      "source": "./plugins/personalization-instructions",
-      "version": "0.3.0",
-      "description": "Write or audit personalization instructions for any AI assistant (custom instructions, project instructions, memory, AGENTS.md or CLAUDE.md) with a scored rubric, and suggest unused features. Use to set up, fix or review them.",
-      "author": {
-        "name": "smitravitz"
-      },
-      "category": "productivity",
-      "tags": [
-        "claude-md",
-        "custom-instructions",
-        "memory"
       ]
     },
     {
@@ -143,5 +143,10 @@
         "retrieval"
       ]
     }
-  ]
+  ],
+  "renames": {
+    "isolate-first-debugging": "dev-workflow",
+    "personalization-instructions": "skill-workshop",
+    "flashcard-maker": "foss-app-studio"
+  }
 }
