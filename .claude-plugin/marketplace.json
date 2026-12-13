@@ -1,15 +1,147 @@
 {
   "name": "smitravitz-agentskills",
-  "description": "smitravitz's agent skills, versioned as Claude Code plugins.",
-  "owner": { "name": "smitravitz" },
+  "description": "Tool-agnostic agent skills in the open SKILL.md format, grouped into versioned plugins.",
+  "owner": {
+    "name": "smitravitz"
+  },
   "plugins": [
-    { "name": "foss-app-studio", "source": "./plugins/foss-app-studio", "category": "development", "tags": ["foss", "privacy", "tdd", "architecture", "github"] },
-    { "name": "simple-scripts", "source": "./plugins/simple-scripts", "category": "development", "tags": ["bash", "python", "html"] },
-    { "name": "isolate-first-debugging", "source": "./plugins/isolate-first-debugging", "category": "development", "tags": ["debugging"] },
-    { "name": "click", "source": "./plugins/click", "category": "learning", "tags": ["explanations", "mental-models"] },
-    { "name": "flashcard-maker", "source": "./plugins/flashcard-maker", "category": "learning", "tags": ["flashcards", "quiz", "offline"] },
-    { "name": "personalization-instructions", "source": "./plugins/personalization-instructions", "category": "productivity", "tags": ["claude-md", "custom-instructions", "memory"] },
-    { "name": "proof-writer-ai", "source": "./plugins/proof-writer-ai", "category": "research", "tags": ["math", "proofs"] },
-    { "name": "rag-chunk-prep", "source": "./plugins/rag-chunk-prep", "category": "data", "tags": ["rag", "chunking", "retrieval"] }
+    {
+      "name": "foss-app-studio",
+      "source": "./plugins/foss-app-studio",
+      "version": "0.8.0",
+      "description": "Build privacy-first FOSS apps well: test-first development, principled architecture, distinctive UI, project audits, F-Droid-ready privacy hygiene, safe GitHub workflow with agents, and continuous skill improvement.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "license": "See individual skill LICENSE files",
+      "keywords": [
+        "foss",
+        "privacy",
+        "tdd",
+        "architecture",
+        "frontend",
+        "audit",
+        "f-droid",
+        "github",
+        "ci",
+        "git-hooks"
+      ],
+      "category": "development",
+      "tags": [
+        "foss",
+        "privacy",
+        "tdd",
+        "architecture",
+        "github"
+      ]
+    },
+    {
+      "name": "simple-scripts",
+      "source": "./plugins/simple-scripts",
+      "version": "0.4.0",
+      "description": "Bash, Python and offline HTML written to be simple to read: plain top-to-bottom flow, readable names, nothing clever, explained inline. Shared rules live in one file that every skill loads.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "keywords": [
+        "bash",
+        "python",
+        "html",
+        "readable",
+        "simple"
+      ],
+      "category": "development",
+      "tags": [
+        "bash",
+        "python",
+        "html"
+      ]
+    },
+    {
+      "name": "isolate-first-debugging",
+      "source": "./plugins/isolate-first-debugging",
+      "version": "0.1.0",
+      "description": "Use when troubleshooting any bug, error, failing test or broken build: rank likely causes, run the cheapest decisive check first, fix with the smallest diff.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "development",
+      "tags": [
+        "debugging"
+      ]
+    },
+    {
+      "name": "click",
+      "source": "./plugins/click",
+      "version": "0.1.1",
+      "description": "Make a technical concept click without dumbing it down: core mental model, real terminology, a minimal trace. Use /click (re-explain last answer's concept) or /click TOPIC, or when the user asks for intuition or a mental model.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "learning",
+      "tags": [
+        "explanations",
+        "mental-models"
+      ]
+    },
+    {
+      "name": "flashcard-maker",
+      "source": "./plugins/flashcard-maker",
+      "version": "0.1.3",
+      "description": "Build an offline Anki-style typed-recall flashcard game: category decks, autocomplete, timer vs personal best, mastery map, medals, mix-ups deck, history, share card. Use for flashcard/quiz apps.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "learning",
+      "tags": [
+        "flashcards",
+        "quiz",
+        "offline"
+      ]
+    },
+    {
+      "name": "personalization-instructions",
+      "source": "./plugins/personalization-instructions",
+      "version": "0.3.0",
+      "description": "Write or audit personalization instructions for any AI assistant (custom instructions, project instructions, memory, AGENTS.md or CLAUDE.md) with a scored rubric, and suggest unused features. Use to set up, fix or review them.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "productivity",
+      "tags": [
+        "claude-md",
+        "custom-instructions",
+        "memory"
+      ]
+    },
+    {
+      "name": "proof-writer-ai",
+      "source": "./plugins/proof-writer-ai",
+      "version": "0.2.0",
+      "description": "Writes rigorous, machine-readable mathematical proofs and model specifications built for other AI models to consume, verify, and extend: stable IDs, a YAML dependency manifest, status and confidence labels on every fact, and reproducible check scripts.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "research",
+      "tags": [
+        "math",
+        "proofs"
+      ]
+    },
+    {
+      "name": "rag-chunk-prep",
+      "source": "./plugins/rag-chunk-prep",
+      "version": "0.2.1",
+      "description": "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to any RAG (retrieval-augmented generation) index, such as Azure AI Foundry, Azure AI Search or another vector store.",
+      "author": {
+        "name": "smitravitz"
+      },
+      "category": "data",
+      "tags": [
+        "rag",
+        "chunking",
+        "retrieval"
+      ]
+    }
   ]
 }

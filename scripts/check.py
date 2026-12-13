@@ -26,21 +26,25 @@ chat_link = re.compile(
 # Skill names follow the Agent Skills rules: lowercase letters, digits, hyphens.
 skill_name_rule = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
-# Every marketplace entry must point at a plugin with a matching manifest.
+# Every marketplace entry must point at a plugin folder and carry its metadata.
 marketplace = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())
 listed = set()
 for entry in marketplace["plugins"]:
     name = entry["name"]
     listed.add(name)
-    manifest_path = root / entry["source"] / ".claude-plugin" / "plugin.json"
-    if not manifest_path.exists():
-        problems.append(f"{name}: no plugin.json at {manifest_path.relative_to(root)}")
-        continue
-    manifest = json.loads(manifest_path.read_text())
-    if manifest.get("name") != name:
-        problems.append(f"{name}: plugin.json name is {manifest.get('name')!r}")
-    if not re.match(r"^\d+\.\d+\.\d+$", manifest.get("version", "")):
-        problems.append(f"{name}: plugin.json needs a semantic version")
+    plugin_folder = root / entry["source"]
+    if not (plugin_folder / "skills").is_dir():
+        problems.append(f"{name}: no skills/ folder at {entry['source']}")
+    if plugin_folder.name != name:
+        problems.append(f"{name}: folder is named {plugin_folder.name!r}")
+    if not re.match(r"^\d+\.\d+\.\d+$", entry.get("version", "")):
+        problems.append(f"{name}: marketplace entry needs a semantic version")
+    if not entry.get("description"):
+        problems.append(f"{name}: marketplace entry needs a description")
+
+# Plugin metadata lives only in marketplace.json, so there is one place to edit.
+for stray in sorted(root.glob("plugins/*/.claude-plugin")):
+    problems.append(f"{stray.relative_to(root)}: move its metadata into marketplace.json")
 
 # Every plugin folder must be listed in the marketplace.
 for folder in sorted((root / "plugins").iterdir()):

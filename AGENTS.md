@@ -4,8 +4,7 @@ This repository publishes agent skills for anyone to install and reuse. Everythi
 
 ## Layout
 
-- `.claude-plugin/marketplace.json` lists every plugin.
-- `plugins/<plugin>/.claude-plugin/plugin.json` holds the plugin's name, version and description. These manifests are packaging for installers, never instructions.
+- `.claude-plugin/marketplace.json` lists every plugin with its name, version and description. It is the only tool-specific folder: installers read it (the Claude Code marketplace requires that path), and it holds packaging only, never instructions.
 - `plugins/<plugin>/skills/<skill>/SKILL.md` is one skill, with its `references/`, `scripts/`, `assets/` and licence file beside it.
 - `scripts/check.py` checks manifests, skill frontmatter and published text. CI (`.github/workflows/check.yml`) runs it on every push.
 
@@ -32,7 +31,7 @@ Every skill must work for a stranger who has never met the author. Before adding
 
 ## Versions and releases
 
-- Bump the plugin's `version` in its `plugin.json` on every change (semantic versioning): installed copies update only when it changes.
+- Bump the plugin's `version` in its `.claude-plugin/marketplace.json` entry on every change (semantic versioning): installed copies update only when it changes.
 - Add a line to `CHANGELOG.md` under today's date.
 - Releases are tagged `<plugin>-v<version>` by the maintainer.
 

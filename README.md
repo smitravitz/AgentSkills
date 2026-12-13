@@ -40,21 +40,19 @@ plugins/<plugin>/
   skills/<skill>/SKILL.md         one self-contained folder per skill (Agent Skills format),
                                   with its references/, scripts/ and assets/
   shared/                         source of files copied into several of the plugin's skills
-  .claude-plugin/plugin.json      plugin name and version (read by the Claude Code marketplace
-                                  and by the skills installer)
   README.md                       optional
-.claude-plugin/marketplace.json   the plugin catalogue
-scripts/check.py                  checks manifests, skill frontmatter and skill text
+.claude-plugin/marketplace.json   the plugin catalogue: each plugin's name, version and description
+scripts/check.py                  checks the catalogue, skill frontmatter and skill text
 ```
 
-The `.claude-plugin/` manifests are packaging only: they hold names, versions and descriptions, never instructions, so no skill depends on them.
+`.claude-plugin/` is the only tool-specific folder. The Claude Code marketplace requires that path, and the open `skills` installer reads it to find every skill. It holds packaging only, never instructions.
 
 ## Adding or changing a skill
 
 Agents and contributors follow [AGENTS.md](AGENTS.md): every skill is public, so it carries no personal details, private scenarios or machine-specific paths.
 
-1. New skill in an existing plugin: add `plugins/<plugin>/skills/<skill>/SKILL.md`. New plugin: add `plugins/<plugin>/.claude-plugin/plugin.json` and an entry in `.claude-plugin/marketplace.json`.
-2. Bump the plugin's `version` in its `plugin.json` ([semantic versioning](https://semver.org)): installed copies only update when it changes.
+1. New skill in an existing plugin: add `plugins/<plugin>/skills/<skill>/SKILL.md`. New plugin: add `plugins/<plugin>/skills/` and an entry in `.claude-plugin/marketplace.json`.
+2. Bump the plugin's `version` in its `.claude-plugin/marketplace.json` entry ([semantic versioning](https://semver.org)): installed copies only update when it changes.
 3. Add a line to [CHANGELOG.md](CHANGELOG.md).
 4. Run `python3 scripts/check.py` (and `claude plugin validate .` if you have Claude Code).
 5. After merging, tag the release as `<plugin>-v<version>`, for example `foss-app-studio-v0.5.1`.
