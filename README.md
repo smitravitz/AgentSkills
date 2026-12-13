@@ -1,15 +1,25 @@
 # AgentSkills
 
-Agent skills, collected and versioned in one place. Every skill follows the open [Agent Skills](https://agentskills.io) `SKILL.md` format and is written to run in any agent tool that loads skills: no step depends on one vendor's product. Skills are grouped into plugins, each with its own version.
+[![check](https://github.com/smitravitz/AgentSkills/actions/workflows/check.yml/badge.svg)](https://github.com/smitravitz/AgentSkills/actions/workflows/check.yml)
+[![License: MPL-2.0](https://img.shields.io/github/license/smitravitz/AgentSkills)](LICENSE)
+
+Tool-agnostic agent skills for coding, app building and writing, installable in any agent tool that reads `SKILL.md`.
+
+Every skill follows the open [Agent Skills](https://agentskills.io) format, so no step depends on one vendor's product. Skills are grouped into plugins, each with its own version.
 
 ## Install
+
+The `skills` installer needs [Node.js](https://nodejs.org) 22.20 or later.
 
 **Any agent tool** (Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Claude Code and many more), with the open [`skills`](https://github.com/vercel-labs/skills) installer, which finds every skill in this repository and asks which tools to install them for:
 
 ```
 npx skills add smitravitz/AgentSkills
 npx skills add smitravitz/AgentSkills --skill click
+npx skills add smitravitz/AgentSkills --skill click -g
 ```
+
+Skills install into the current project by default; `-g` makes them available in every project.
 
 **By hand:** copy a skill's folder (for example `plugins/click/skills/click/`) into the skills folder your tool reads, such as `.agents/skills/` in a project. Each skill folder is self-contained.
 
@@ -20,6 +30,16 @@ npx skills add smitravitz/AgentSkills --skill click
 /plugin install foss-app-studio@smitravitz-agentskills
 ```
 
+## Usage
+
+Once installed, a skill loads when a request matches its description, or when invoked by name. For example, after installing `click`:
+
+```
+/click TOPIC
+```
+
+The agent answers with the concept's core mental model, its real terminology and a minimal worked trace. Tools without slash commands load the same skill from a plain request such as "give me the mental model for how a hash map works". The `description` at the top of each `SKILL.md` says what triggers it.
+
 ## Plugins
 
 | Plugin | Version | Skills | What it does |
@@ -28,6 +48,7 @@ npx skills add smitravitz/AgentSkills --skill click
 | [dev-workflow](plugins/dev-workflow) | 0.1.0 | `dev-workflow`, `github-best-practices`, `improve-project`, `tdd`, `isolate-first-debugging` | Coding practice for any repository: safe GitHub workflow with agents, audits, test-first changes, isolate-first debugging. `dev-workflow` loads what a task needs. |
 | [skill-workshop](plugins/skill-workshop) | 0.1.0 | `observe`, `personalization-instructions` | Improve how agents are set up: skills that learn from work sessions, and instructions for any assistant. |
 | [simple-scripts](plugins/simple-scripts) | 0.4.0 | `simple-scripts`, `bash-simple`, `python-simple`, `html-simple` | Bash, Python and offline HTML written to be simple to read. `simple-scripts` loads the shared rules once, then the languages a task needs. |
+| [budget-guard](plugins/budget-guard) | 0.1.0 | `budget-guard` | Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies. |
 | [click](plugins/click) | 0.1.1 | `click` | Make a technical concept click: core mental model, real terms, a minimal trace. |
 | [proof-writer-ai](plugins/proof-writer-ai) | 0.2.0 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
 | [rag-chunk-prep](plugins/rag-chunk-prep) | 0.2.1 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
@@ -56,7 +77,7 @@ Agents and contributors follow [AGENTS.md](AGENTS.md): every skill is public, so
 2. Bump the plugin's `version` in its `.claude-plugin/marketplace.json` entry ([semantic versioning](https://semver.org)): installed copies only update when it changes.
 3. Add a line to [CHANGELOG.md](CHANGELOG.md).
 4. Run `python3 scripts/check.py` (and `claude plugin validate .` if you have Claude Code).
-5. After merging, tag the release as `<plugin>-v<version>`, for example `foss-app-studio-v0.5.1`.
+5. After merging, tag the release as `<plugin>-v<version>`, for example `foss-app-studio-v0.9.0`.
 
 ## License
 

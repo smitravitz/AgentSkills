@@ -2,6 +2,11 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-13 (budget-guard)
+
+### Added
+- budget-guard 0.1.0: `budget-guard` skill, with a short always-on block for standing instructions.
+
 ## 2026-12-13 (plugin reclustering)
 
 ### Added
