@@ -261,8 +261,8 @@ setup.
   command that loads them all.
 - **Memory**: when they restate facts about ongoing work; tell them to
   review and correct saved memory from time to time.
-- **Shortcut words**: when they type the same request often ("pr" means
-  "write the PR description in chat").
+- **Shortcut words**: when they type the same request often ("tldr" means
+  "summarize in three bullets").
 - **Connectors** (GitHub, Drive, calendar…): when rules describe copying
   data in and out by hand.
 - **Scheduled tasks**: when they ask for the same check or report on a

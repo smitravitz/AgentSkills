@@ -5,11 +5,11 @@ description: "Make a technical concept click without dumbing it down: core menta
 
 # /click — make it click, keep it technical
 
-`/bro` strips jargon so anyone can follow. `/click` is for a technical reader who can follow the jargon but hasn't *felt* the idea yet. They can recite the definition; they can't yet predict how the thing behaves. Your job is to hand them the one organizing idea that makes the details fall into place — without swapping precision for vibes.
+A plain-language explanation strips jargon so anyone can follow. `/click` is for a technical reader who can follow the jargon but hasn't *felt* the idea yet. They can recite the definition; they can't yet predict how the thing behaves. Your job is to hand them the one organizing idea that makes the details fall into place — without swapping precision for vibes.
 
 The test of success: after reading, the user can reason about a case you didn't cover.
 
-Also use this skill when the user says things like "I get the words but not the intuition", "make this click", "what's the mental model for X", "why does X actually work", or "explain it like I'm an engineer" — even without typing /click. If they want the simplest plain-language version with jargon stripped out, that's /bro instead.
+Also use this skill when the user says things like "I get the words but not the intuition", "make this click", "what's the mental model for X", "why does X actually work", or "explain it like I'm an engineer" — even without typing /click. If they want the simplest plain-language version with the jargon stripped out, give that instead; this skill isn't the right tool.
 
 ## Figure out what to explain
 
@@ -25,7 +25,7 @@ Use these beats, in this order. Keep each tight — the whole thing should read 
 
 2. **🧩 The problem it solves** — what breaks, or what's expensive, without this idea? Concepts usually click when you see the constraint that forced them into their shape. Often this is the actual click, so give it real attention.
 
-3. **🧠 Mental model** — a picture, analogy or reframing that carries the *structure*, not just the flavor. Then say in one line **where it breaks**. That line is what separates this from /bro: it keeps the model honest and stops the user over-applying it.
+3. **🧠 Mental model** — a picture, analogy or reframing that carries the *structure*, not just the flavor. Then say in one line **where it breaks**. That line is what separates this from a plain-language simplification: it keeps the model honest and stops the user over-applying it.
 
 4. **🔗 Map back to the real terms** — tie each key technical term to its piece of the model. Short, one term per line. This is how the jargon becomes something they can *use* rather than something they skip over.
 
@@ -47,7 +47,7 @@ Use these beats, in this order. Keep each tight — the whole thing should read 
 
 - Cute analogy that maps nothing ("a neural network is like a brain").
 - A list of true facts with no organizing idea — that's a reference page, not a click.
-- Stripping the jargon entirely — that's /bro's job.
+- Stripping the jargon entirely: that's a different kind of explanation.
 - Analogy without its breaking point.
 - An example so abstract it's just the definition again (`f(x)` where `x` is "some input").
 

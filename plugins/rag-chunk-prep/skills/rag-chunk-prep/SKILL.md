@@ -1,6 +1,6 @@
 ---
 name: "rag-chunk-prep"
-description: "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to Azure Foundry or any RAG index."
+description: "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to any RAG (retrieval-augmented generation) index, such as Azure AI Foundry, Azure AI Search or another vector store."
 ---
 
 # RAG chunk prep

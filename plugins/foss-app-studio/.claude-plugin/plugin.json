@@ -1,6 +1,6 @@
 {
   "name": "foss-app-studio",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Build privacy-first FOSS apps well: test-first development, principled architecture, distinctive UI, project audits, F-Droid-ready privacy hygiene, safe GitHub workflow with agents, and continuous skill improvement.",
   "author": {
     "name": "smitravitz"

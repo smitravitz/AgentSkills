@@ -238,7 +238,7 @@ steer agents or automation take permissions away; they never act (privacy-first-
     card keeps its size when it turns. Reserve space for lines that only sometimes appear.
   - Hide the page until its first render is complete.
 - Instant feedback: the verdict mark starts appearing in the same frame as the answer is
-  submitted (well under 100 ms). No colour flash, no sound and no vibration for now.
+  submitted (well under 100 ms). No colour flash, sound or vibration.
 - The verdict mark gets one small, playful animation that never draws attention away from the
   card. It lasts about 250 ms, stays inside the mark's own box and plays once:
   - correct: a springy pop, scaling 0.6 → 1.08 → 1 with a slight tilt settling to 0°;

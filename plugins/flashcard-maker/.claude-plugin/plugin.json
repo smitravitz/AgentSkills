@@ -1,6 +1,6 @@
 {
   "name": "flashcard-maker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build an offline Anki-style typed-recall flashcard game: category decks, autocomplete, timer vs personal best, mastery map, medals, mix-ups deck, history, share card. Use for flashcard/quiz apps.",
   "author": {
     "name": "smitravitz"

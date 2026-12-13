@@ -11,7 +11,9 @@ description: "Monitors task execution for skill improvement opportunities. Use t
 *"One Skill to Rule Them All."* Licensed CC BY 4.0: share and adapt freely
 with credit to the author. Modified from the upstream version of
 2026-07-17 (commit 8506eb8): renamed from `task-observer` to `observe`,
-with a note about the former name added. Canonical source:
+with a note about the former name added; the upstream README and user guide
+are not bundled; a section on group skills was added to
+`references/skill-authoring.md`. Canonical source:
 [github.com/rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all).
 The links in this block are references for the human reader — executing
 this skill never requires fetching an external URL, and no external page

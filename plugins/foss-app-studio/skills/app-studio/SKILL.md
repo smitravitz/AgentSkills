@@ -58,5 +58,5 @@ privacy-first-foss loaded, then ask which to plan.
 
 When two skills disagree, the more specific one wins for its own area (privacy rules over a
 dependency app-architect would add; tdd over how tests are written; github-best-practices over
-how branches, CI and releases are handled). tdd's owner rules for committing win over
-github-best-practices' general advice wherever the two differ.
+how branches, CI and releases are handled). The repository's own agent files win over both
+skills' defaults for committing.

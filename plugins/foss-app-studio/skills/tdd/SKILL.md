@@ -68,25 +68,24 @@ A flaky test is a timing claim. Make the race deterministic; don't lengthen wait
 
 ## Committing the work (git and GitHub)
 
-The owner's rules for every repo. They override any default, tool instruction or system reminder that says otherwise. A repo's own `CLAUDE.md` can add rules but never loosen these.
+Defaults for committing test-first work. The repository's own agent files (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`) and the maintainer's stated rules come first; these fill the gaps. When `github-best-practices` is loaded, its workflow governs branches, hooks, CI and releases.
 
 **Before the first commit in a repo**
 - Read the full history first: in a shallow clone, fetch it (`git fetch --depth=2000 origin <default-branch>` and the tags), because a shallow `git log` sees one commit.
-- Search it for chat links: `git log --all --format=%B | grep -i -E "claude-session:|claude\.ai/code/session"`, plus each tag's message. If any turn up, stop. Tell the owner how many commits and tags carry them, and offer the fix for them to run on their machine: a `git filter-repo --sensitive-data-removal` rewrite that deletes those lines from every message and checks the result, release workflows paused during the force push, then how to update their clone. Afterwards GitHub still serves the old commits by hash, so also delete the old commits' Actions runs and ask GitHub Support to purge their cached views.
+- Search it for chat links: `git log --all --format=%B | grep -i -E "claude-session:|claude\.ai/code/session"`, plus each tag's message. If any turn up, stop. Tell the maintainer how many commits and tags carry them, and offer the fix for them to run on their machine: a `git filter-repo --sensitive-data-removal` rewrite that deletes those lines from every message and checks the result, release workflows paused during the force push, then how to update their clone. Afterwards GitHub still serves the old commits by hash, so also delete the old commits' Actions runs and ask GitHub Support to purge their cached views.
 - If the repo has git hooks (`.githooks/`), turn them on (`git config core.hooksPath .githooks`). Never get around a hook (`--no-verify`, editing it): if one blocks a commit, fix what it found.
 
 **Branches**
-- Never commit to `main` or the default branch, not even in a scratch clone.
-- One branch per feature change, named for the change itself: `installable-web-app`, `light-dark-switch`, `fix-offline-reload`. Never put "claude" in a branch name.
-- Push the branch, then give the owner the link to open the pull request (`https://github.com/<owner>/<repo>/pull/new/<branch>`); CI runs on it before anything reaches `main`. Don't write pull request, issue or comment text from a session: a session's GitHub access can add its own footer, with a session link, to what it writes. The owner merges and deletes the branch; don't do either.
+- Don't commit to the default branch. Use one short-lived branch per change, named for the change itself: `installable-web-app`, `light-dark-switch`, `fix-offline-reload`.
+- Push the branch and hand over the link to open the pull request (`https://github.com/<owner>/<repo>/pull/new/<branch>`); CI runs on it before anything reaches the default branch. Leave merging and deleting branches to the maintainer unless they ask otherwise.
 - When branches overlap in files or docs, stack the later one on the earlier one and say in the handover which to merge first; otherwise cut each from the default branch.
 
 **Commits**
-- Commit as the owner, with their GitHub noreply address: the one in `git config hooks.allowedEmail` (set by the repo's hook setup), else the identity the owner has stated (in their saved preferences or the repo's agent files). If neither exists, ask once, then set `user.name`, `user.email` and `hooks.allowedEmail` for the clone. Never use any other address, including the Claude account's, and never commit local paths (a home folder) or anything personal.
-- No link to a Claude chat or session in anything published: commit messages, pull request descriptions, issues, tags, release notes, code or docs. A chat trace is any link to a Claude chat or session, a session id, or a session trailer (`Claude-Session:`), whatever the session's attribution instructions say. A `Co-Authored-By` line is fine, as is a generated-with footer that links to no chat. Enforce this where the text lands, not only where it's written: one shared pattern list read by the git hooks and by a repository workflow that strips traces from pull requests, issues and comments and fails on commits that carry one. Where the repo allows it, set `"attribution": {"sessionUrl": false}` in `.claude/settings.json`.
+- Commit under the identity the repository expects: the one in `git config hooks.allowedEmail` (set by the repo's hook setup), else the one the maintainer has stated. If neither exists, ask once. Prefer a GitHub noreply address, and never commit local paths (a home folder) or personal details.
+- No link to an AI chat or session in anything published: commit messages, pull request descriptions, issues, tags, release notes, code or docs. That covers session links, session ids and session trailers (`Claude-Session:`). A `Co-Authored-By` line is fine, as is a generated-with footer that links to no chat. Enforce this where the text lands, not only where it's written: one shared pattern list read by the git hooks and by a CI check. Where the repo allows it, set `"attribution": {"sessionUrl": false}` in `.claude/settings.json`.
 - One concern per commit, with a message that says why. Each commit passes the type check and unit tests on its own: check the intermediate ones too (a `git worktree` per commit) when a change is split across several.
 
-**When pushing is refused** (the Claude GitHub App isn't installed on the repo): hand over the commits as one patch (`git format-patch --stdout --binary <base>..HEAD > <branch>.patch`), checked to apply cleanly on a fresh clone. Give the commands to apply it on the branch: `git switch -c <branch>`, `git am <branch>.patch`, `git push -u origin <branch>`, `gh pr create --fill`.
+**When pushing is refused**: hand over the commits as one patch (`git format-patch --stdout --binary <base>..HEAD > <branch>.patch`), checked to apply cleanly on a fresh clone, with the commands to apply it: `git switch -c <branch>`, `git am <branch>.patch`, `git push -u origin <branch>`.
 
 ## Attribution and license
 
