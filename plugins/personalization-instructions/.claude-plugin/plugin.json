@@ -1,8 +1,0 @@
-{
-  "name": "personalization-instructions",
-  "version": "0.3.0",
-  "description": "Write or audit personalization instructions for any AI assistant (custom instructions, project instructions, memory, AGENTS.md or CLAUDE.md) with a scored rubric, and suggest unused features. Use to set up, fix or review them.",
-  "author": {
-    "name": "smitravitz"
-  }
-}

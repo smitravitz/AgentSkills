@@ -2,6 +2,12 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-13 (one packaging folder)
+
+### Changed
+- Plugin metadata (version, description, author) moved from each `plugins/<plugin>/.claude-plugin/plugin.json` into its `.claude-plugin/marketplace.json` entry; the per-plugin folders are gone.
+- Removed the repository's `.claude/settings.json`; chat links in commits are still blocked by CI.
+
 ## 2026-12-13 (tool-agnostic)
 
 ### Changed
