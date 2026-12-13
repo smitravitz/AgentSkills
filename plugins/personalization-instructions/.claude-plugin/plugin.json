@@ -1,6 +1,6 @@
 {
   "name": "personalization-instructions",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Write or audit personalization instructions (Instructions for Claude, custom instructions, project instructions, memory, CLAUDE.md) with a scored rubric, and suggest unused features. Use to set up, fix or review them.",
   "author": {
     "name": "smitravitz"

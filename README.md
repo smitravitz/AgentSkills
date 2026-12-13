@@ -17,14 +17,14 @@ To use a single skill without the plugin system, copy its folder (for example `p
 
 | Plugin | Version | Skills | What it does |
 |---|---|---|---|
-| [foss-app-studio](plugins/foss-app-studio) | 0.6.0 | `app-studio`, `observe`, `github-best-practices`, `tdd`, `app-architect`, `frontend-design`, `improve-project`, `privacy-first-foss` | Build privacy-first FOSS apps: test-first, principled architecture, distinctive UI, audits, safe GitHub workflow. `/app-studio` runs them all. |
+| [foss-app-studio](plugins/foss-app-studio) | 0.7.0 | `app-studio`, `observe`, `github-best-practices`, `tdd`, `app-architect`, `frontend-design`, `improve-project`, `privacy-first-foss` | Build privacy-first FOSS apps: test-first, principled architecture, distinctive UI, audits, safe GitHub workflow. `/app-studio` runs them all. |
 | [simple-scripts](plugins/simple-scripts) | 0.3.0 | `simple-scripts`, `bash-simple`, `python-simple`, `html-simple` | Bash, Python and offline HTML written to be simple to read. `/simple-scripts` loads the shared rules once, then the languages a task needs. |
 | [isolate-first-debugging](plugins/isolate-first-debugging) | 0.1.0 | `isolate-first-debugging` | Rank likely causes, run the cheapest decisive check first, fix with the smallest diff. |
 | [click](plugins/click) | 0.1.1 | `click` | Make a technical concept click: core mental model, real terms, a minimal trace. |
-| [flashcard-maker](plugins/flashcard-maker) | 0.1.1 | `flashcard-maker` | Build an offline typed-recall flashcard game. |
-| [personalization-instructions](plugins/personalization-instructions) | 0.1.1 | `personalization-instructions` | Write or audit custom instructions, memory and CLAUDE.md with a scored rubric. |
-| [proof-writer-ai](plugins/proof-writer-ai) | 0.1.0 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
-| [rag-chunk-prep](plugins/rag-chunk-prep) | 0.1.1 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
+| [flashcard-maker](plugins/flashcard-maker) | 0.1.2 | `flashcard-maker` | Build an offline typed-recall flashcard game. |
+| [personalization-instructions](plugins/personalization-instructions) | 0.2.0 | `personalization-instructions` | Write or audit custom instructions, memory and CLAUDE.md with a scored rubric. |
+| [proof-writer-ai](plugins/proof-writer-ai) | 0.2.0 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
+| [rag-chunk-prep](plugins/rag-chunk-prep) | 0.2.0 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
 
 ## Layout
 

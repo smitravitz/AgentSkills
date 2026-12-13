@@ -121,99 +121,16 @@ A permission you remove must take its code with it: removing VIBRATE while a plu
 
 ## 4. Platform notes
 
-**Android**
-- The permissions an APK requests are the merged manifest's: yours plus every library's. Check
-  the built APK (`aapt2 dump permissions app.apk`, `apkanalyzer manifest permissions app.apk`, or
-  Python `androguard`) or the merged manifest under `app/build/intermediates/`, not only
-  `app/src/main/AndroidManifest.xml`.
-- To drop one that a template or library adds, declare
-  `xmlns:tools="http://schemas.android.com/tools"` on `<manifest>` and add
-  `<uses-permission android:name="..." tools:node="remove" />`.
-- Capacitor and Cordova serve the bundled web app locally, so loading it doesn't need INTERNET.
-  After removing INTERNET, still launch the app on a device or emulator before calling it done.
-- androidx.core declares and requests `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
-  It's a signature permission internal to the app and no user sees a prompt, but it appears in
-  permission lists. Remove it (both the `<permission>` and the `<uses-permission>`) only after
-  checking that nothing calls `ContextCompat.registerReceiver(..., RECEIVER_NOT_EXPORTED)`.
-- Backup: `android:allowBackup="true"` (the template default) lets Android copy app data to the
-  vendor's cloud. Prefer `android:dataExtractionRules` that exclude `<cloud-backup>` and allow
-  `<device-transfer>`, or set `allowBackup="false"` if nothing is worth keeping. Say which you
-  picked: device-transfer rules also affect FOSS backup tools such as Seedvault.
-- Release builds: no `android:debuggable`, `usesCleartextTraffic="false"` (or no network at
-  all), only the components the app uses (drop a template's unused `FileProvider`), and
-  `exported="false"` unless another app must start it.
-- F-Droid build hygiene in `app/build.gradle`:
-  `dependenciesInfo { includeInApk = false; includeInBundle = false }` (Google's encrypted
-  dependency block can't be verified). Since AGP 8.3 an APK embeds VCS info, so build releases
-  from a clean tagged commit (or set `vcsInfo.include false`). `baseline.prof` from
-  androidx.profileinstaller can be non-deterministic; F-Droid's documented workaround disables
-  tasks whose name contains `ArtProfile`.
-
-**iOS**
-- iOS has no network permission: any code can open a connection. "Offline" has to be enforced
-  in code: no `URLSession` or socket calls outside the budget, a Content Security Policy in
-  WebViews (below), and App Transport Security left on (no `NSAllowsArbitraryLoads`).
-- The `NS*UsageDescription` keys in Info.plist are the iOS permission list. Keep them to the
-  budget.
-- Ship a `PrivacyInfo.xcprivacy` with `NSPrivacyTracking` false, no tracking domains, no
-  collected data types, and the required-reason APIs the app and its libraries actually use
-  (UserDefaults, for example).
-- No IDFA and no AppTrackingTransparency prompt; an app that tracks nothing has nothing to ask.
-
-**Web, PWA and WebView shells (Capacitor, Cordova, Electron)**
-- A Content Security Policy is the strongest single guard where no permission exists to remove.
-  It makes the browser refuse every request to another origin, even one from a compromised
-  dependency:
-  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`
-  Loosen only what the app needs, and name why. Common cases: Vite injects CSS inline while
-  developing (`style-src 'self' 'unsafe-inline'`; inline styles can't fetch anything that
-  `img-src` and `font-src` don't allow), and bundlers inline small fonts and images as
-  `data:` URLs. Outbound links the user taps are navigations, not requests, so the CSP doesn't
-  block them. Capacitor injects its bridge with a document-start script on current Android
-  WebViews, so `script-src 'self'` doesn't break it; run the app once to confirm. A page opened
-  from disk (`file://`) can use `default-src 'none'` and list `'self' file:` for its scripts,
-  styles and images, since not every browser counts a file URL as `'self'`.
-- `<meta name="referrer" content="no-referrer">`, and `rel="noopener noreferrer"` on outbound links.
-- A service worker caches only the app's own files.
-- Pages opened from disk: Chromium gives every local file one shared localStorage (a page in
-  another folder read it in Chrome 153); Firefox keeps each file separate. Namespace every key
-  by app, remove only your own keys (never `localStorage.clear()`), store nothing sensitive,
-  and say in the README what is kept and who else could read it.
-- No third-party iframes, embeds, social buttons or web fonts.
+Per-platform detail (Android, iOS, web and desktop): how to read the real permission list from a
+build, which APIs need which permissions, and reproducible-build pitfalls. Load
+`references/platform-notes.md` when a change touches a platform's permissions, manifests,
+builds or release packaging.
 
 ## 5. What F-Droid flags or rejects
 
-Anti-features are warning labels: the app is listed, with a warning. A rejection means it's
-not listed at all.
-
-| Anti-feature | Code earns it by | Avoid by |
-|---|---|---|
-| Ads | Showing ads, even from a free library | No ads |
-| Tracking | Reporting user activity without consent or by default: analytics, telemetry, crash reporting that's on by default | Nothing sent automatically; any reporting opt-in and off by default |
-| NonFreeNet | Promoting or depending on a proprietary network service | Offline first; open protocols; self-hostable servers |
-| TetheredNet | Depending on one hard-to-replace service instance | A setting to point at another instance |
-| NonFreeDep | Needing non-free software on the device (Play Services, a proprietary app) | Free dependencies only |
-| NonFreeAdd | Promoting non-free apps or add-ons | Don't |
-| NonFreeAssets | Non-free images, sounds, fonts or data | Trace each asset's licence to its origin, record it, and gate it in CI (section 6) |
-| KnownVuln | A dependency with a known security vulnerability | Keep dependencies patched |
-| DisabledAlgorithm | Signing with an outdated algorithm | Sign with apksigner, v2+ scheme |
-| NoSourceSince | Upstream source no longer published | Keep the repo public |
-
-Rejected outright: a non-FLOSS license, proprietary libraries (the policy names Google Play
-Services, Firebase and Crashlytics), tracking or ad libraries, prebuilt binaries from
-untrusted sources, proprietary build tools, and downloading executable code without explicit
-opt-in.
-
-Known non-free or tracking libraries, to never add (not exhaustive; for anything unfamiliar,
-read its manifest and what it sends, or check it against Exodus Privacy's tracker list):
-- Gradle groups: `com.google.android.gms`, `com.google.firebase`, `com.crashlytics`,
-  `com.google.android.play` (Play Core), `com.google.mlkit`, `com.huawei.hms`, `com.facebook`,
-  `com.appsflyer`, `com.adjust`, `io.branch`, `com.onesignal`, `com.mixpanel`, `com.amplitude`,
-  `com.segment`, `io.sentry`, `com.bugsnag`, `com.newrelic`, `com.datadoghq`,
-  `com.microsoft.appcenter`, `com.flurry`, `com.applovin`, `com.unity3d.ads`
-- npm: `firebase`, `@firebase/*`, `@capacitor-firebase/*`, `@capacitor/push-notifications`
-  (FCM), `@capacitor/google-maps`, `@sentry/*`, `@bugsnag/*`, `@datadog/*`, `posthog-js`,
-  `mixpanel-browser`, `@amplitude/*`, `@segment/*`, `react-ga*`, `logrocket`, `@vercel/analytics`
+The anti-features F-Droid labels, what gets an app rejected, and the dependency names to look
+for (Gradle groups, npm packages). Load `references/f-droid.md` before adding a dependency or
+SDK, before an F-Droid submission or release, and during an audit.
 
 ## 6. Third-party data, fonts and assets
 
@@ -241,56 +158,12 @@ advice.
 
 ## 7. Agent and automation scope
 
-A repository can act on its own: an agent hook runs a command nobody asked for, an MCP server
-extends an agent's reach, a workflow with write access edits code or other people's text. Each
-is part of what the project does, so it falls under the budget. The rule: **files that steer
-agents or automation take permissions away; they never act.**
-
-- **`.claude/settings.json`** holds only `attribution` (`sessionUrl: false`) and
-  `permissions.deny`. No `hooks` for any event, no `allow` rules, `env`, `apiKeyHelper`,
-  `statusLine`, `enabledPlugins`, `extraKnownMarketplaces` or `enableAllProjectMcpServers`.
-  Deny at least force pushes, `--no-verify`, `git config core.hooksPath`, pushes to main
-  (`Bash(git push * main)`, `Bash(git push * *:main)`), tags, and `gh pr`, `gh issue`,
-  `gh release` and `gh api` when the maintainer opens pull requests.
-- **No other agent config**: no `.mcp.json`, `.vscode/mcp.json`, `.cursor*`, `.windsurf*`,
-  `.gemini/`, `GEMINI.md`, `.codex/`, `.continue/`, `.aider*`, `.roo*`, `.clinerules`,
-  `.github/copilot-instructions.md`, `.github/{instructions,prompts,chatmodes,agents}/`,
-  `CLAUDE.local.md`, or nested `AGENTS.md`/`CLAUDE.md`.
-- **One instruction file.** Rules live in `AGENTS.md`. `CLAUDE.md` is the single line
-  `@AGENTS.md`, an import Claude Code always loads; "See AGENTS.md" relies on the agent choosing
-  to open it.
-- **`AGENTS.md` fences the scope.** Beside commands and layout it says what an agent must not do
-  unless the task is about it: add dependencies, network access, workflows, hooks or agent
-  files; change `privacy.toml`, licence records or the never-publish list; open pull requests,
-  issues, comments, releases or tags; read or write outside the repository; use the network
-  beyond installing and pushing its branch. When a task seems to need one, the agent stops and
-  asks. Commands it runs must not prompt (pass `setup.sh` its email).
-- **Enforce where every contributor meets it.** An agent hook guards one agent in one harness,
-  and misfires: a `PreToolUse` hook that greps its whole JSON input also scans `cwd` and
-  `transcript_path`, so a home-folder pattern blocks every call on macOS and Linux. A
-  `SessionStart` hook that runs `git config` changes every clone it's opened in. Put checks in
-  git hooks (turned on by an explicit `setup.sh` that `AGENTS.md` names) and in tests CI runs:
-  the never-publish list against every tracked file, and the agent-scope test below.
-- **Workflows**: top-level `permissions: contents: read`, write scopes only on the job that needs
-  them; no `pull_request_target` or `workflow_run`; actions pinned to a commit SHA; no AI agent
-  actions (claude-code-action, Codex, Gemini CLI, Copilot and the like). A workflow may rewrite
-  only the owner's or bots' text, never other people's issues or comments.
-- **Protect main where it can't be skipped.** Private repositories on GitHub Free get no
-  rulesets or branch protection (the API answers 403), so nothing on the server stops a push to
-  main. Add a `pre-push` hook that refuses `refs/heads/main`, say plainly that it's the only
-  guard, and add a ruleset once the repository is public.
-- **Dependencies run nothing on install**: `.npmrc` with `ignore-scripts=true` (first check
-  `package-lock.json` for `hasInstallScript`). An install script runs with the developer's
-  access to their own files.
-
-**Agent-scope test**, run by the project's fast tests in the pre-push hook and CI: the tracked
-agent files are exactly `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json`; `CLAUDE.md` is
-`@AGENTS.md`; the settings hold only the allowed keys and the required deny rules; `.npmrc` turns
-install scripts off; the pre-push hook refuses main; every workflow is read-only at the top, its
-job write scopes match an allow-list, it has no `pull_request_target` or `workflow_run`, and its
-actions are pinned and none is an AI agent. Break each rule once and watch the test fail.
-Changing a rule means changing the test in the same change, which makes the owner's agreement
-explicit.
+The rule: **files that steer agents or automation take permissions away; they never act.** An
+agent hook, an MCP server or a workflow with write access is part of what the project does, so
+it falls under the budget. Load `references/agent-scope.md` when a change touches
+`.claude/`, `AGENTS.md`, `CLAUDE.md`, any other agent config, `.github/workflows/`, git hooks or
+`.npmrc`, and during an audit. It lists the allowed settings, the one-instruction-file rule,
+workflow limits, how to protect main, and the agent-scope test.
 
 ## 8. Auditing
 

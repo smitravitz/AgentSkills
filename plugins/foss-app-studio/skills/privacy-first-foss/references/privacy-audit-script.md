@@ -22,7 +22,7 @@ or unreadable. Print one line per finding, worst first, naming the file and the 
 - `privacy.toml` (parse with `tomllib`): the allowed Android permissions, iOS usage
   descriptions, network hosts and outbound link hosts.
 - Blocklists kept at the top of the script, one constant each: tracker and non-free
-  dependencies (the Gradle groups and npm names in SKILL.md section 5), request APIs, and
+  dependencies (the Gradle groups and npm names in `references/f-droid.md`), request APIs, and
   permissions to remove from templates. Keep them as data so updating one is a one-line change.
 
 ## Checks (one function each, each returning a list of findings)
@@ -43,7 +43,7 @@ or unreadable. Print one line per finding, worst first, naming the file and the 
    allows only `'self'`, `'none'` or budgeted hosts.
 6. **Build hygiene** (Android): `dependenciesInfo` excluded, no `android:debuggable`, no
    cleartext traffic, an explicit backup rule.
-7. **Agent scope** (SKILL.md section 7): tracked agent files are exactly `AGENTS.md`,
+7. **Agent scope** (`references/agent-scope.md`): tracked agent files are exactly `AGENTS.md`,
    `CLAUDE.md` and `.claude/settings.json`; `CLAUDE.md` is `@AGENTS.md`; the settings hold only
    `attribution` and `permissions.deny`; no other agents' config; workflows read-only at the top
    with job writes on an allow-list, no `pull_request_target` or `workflow_run`, actions pinned to

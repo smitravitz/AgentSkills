@@ -1,6 +1,6 @@
 {
   "name": "proof-writer-ai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Writes rigorous, machine-readable mathematical proofs and model specifications built for other AI models to consume, verify, and extend: stable IDs, a YAML dependency manifest, status and confidence labels on every fact, and reproducible check scripts.",
   "author": {
     "name": "smitravitz"
