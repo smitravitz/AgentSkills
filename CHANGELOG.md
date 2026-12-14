@@ -5,7 +5,7 @@ Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepacha
 ## 2026-12-14 (deep-work-budget)
 
 ### Added
-- deep-work-budget 0.1.0, a standalone toolkit for cutting the cost of complex work on high-reasoning models, usable in any agent tool that reads `SKILL.md` folders, VS Code included:
+- deep-work-budget 0.1.0, a standalone toolkit for cutting the cost of complex work on high-reasoning models, usable in any agent tool that reads `SKILL.md` folders, VS Code included, with a README listing each skill and the sourced evidence for each lever:
   - `cost-levers`: fewer turns, a cache-friendly session, model and effort matched to each step, sub-agent and advisor delegation, trimmed tool overhead, batch pricing, cost measured per solved problem; sources in `references/evidence.md`.
   - `context-ledger`: a version-controlled folder of hard-won project conclusions, with `ledger_check.py` to flag stale, oversized or unindexed files at no token cost and `references/automation.md` to run it from a git hook, CI or session start. Clerical upkeep can run on a cheaper model; new facts are decided by the strongest one.
   - `architecture-debugging`: cross-component faults bisected in space, time and conditions with local checks, invariants tested at boundaries, conclusions recorded in the ledger.
