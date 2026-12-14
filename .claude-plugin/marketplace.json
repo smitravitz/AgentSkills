@@ -8,7 +8,7 @@
     {
       "name": "foss-app-studio",
       "source": "./plugins/foss-app-studio",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "description": "Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene, an offline flashcard-game recipe, and app-studio, which runs the whole toolkit with the dev-workflow and skill-workshop plugins.",
       "author": {
         "name": "smitravitz"
@@ -34,7 +34,7 @@
     {
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, PR descriptions and release prep, with dev-workflow to load them together.",
       "author": {
         "name": "smitravitz"
@@ -101,24 +101,29 @@
       ]
     },
     {
-      "name": "budget-guard",
-      "source": "./plugins/budget-guard",
+      "name": "deep-work-budget",
+      "source": "./plugins/deep-work-budget",
       "version": "0.1.0",
-      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, and compact handoff notes between sessions.",
+      "description": "Cut the cost of complex work on high-reasoning models without losing quality: cost levers (turns, cache, model and effort routing, tool overhead), a context ledger with a zero-token staleness check, benchmarked git bisect and a code index, architecture debugging, handoff notes, and deep-work-budget to load them together.",
       "author": {
         "name": "smitravitz"
       },
       "category": "productivity",
       "tags": [
         "token-efficiency",
-        "scope-control"
+        "context",
+        "debugging",
+        "cost"
       ],
       "keywords": [
         "tokens",
         "cost",
-        "scope",
+        "prompt-caching",
+        "model-routing",
         "context",
-        "efficiency"
+        "bisect",
+        "debugging",
+        "architecture"
       ]
     },
     {
@@ -168,6 +173,7 @@
   "renames": {
     "isolate-first-debugging": "dev-workflow",
     "personalization-instructions": "skill-workshop",
-    "flashcard-maker": "foss-app-studio"
+    "flashcard-maker": "foss-app-studio",
+    "budget-guard": "deep-work-budget"
   }
 }

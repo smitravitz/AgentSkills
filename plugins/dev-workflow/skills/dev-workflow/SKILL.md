@@ -20,8 +20,10 @@ work order starts, so skills for later steps cost nothing if the task ends early
 3. `tdd`: when the task adds or changes behaviour.
 4. `isolate-first-debugging`: when the task starts from a bug, an error, a failing test or a
    broken build.
-5. `pr-description`: when the task ends in a pull request, at the ship step.
-6. `release-ready`: when the task is a release, a version bump, a tag, or making a repository
+5. `bisect-and-index` (deep-work-budget plugin, where installed): when a bug is a regression
+   with a known-good commit or tag, or a search in a large repository returns more than a screen.
+6. `pr-description`: when the task ends in a pull request, at the ship step.
+7. `release-ready`: when the task is a release, a version bump, a tag, or making a repository
    public.
 
 Where a tool namespaces skills by plugin, use the prefixed names (`dev-workflow:tdd` and so on).
@@ -37,8 +39,9 @@ improve-project (a one-line fix with a known cause)."
 1. Ready the repository: github-best-practices' checks before a first commit, then a branch
    named for the change.
 2. Survey: improve-project's recon of the parts the task touches.
-3. For a bug, find the one cause with isolate-first-debugging before changing anything; its
-   regression test becomes tdd's first red test.
+3. For a bug, find the one cause with isolate-first-debugging before changing anything; for a
+   regression with a known-good commit, bisect-and-index's `git bisect run` finds it without
+   reading history. The regression test becomes tdd's first red test.
 4. Build test-first with tdd.
 5. Ship: github-best-practices' loop: commit, push the branch, check CI, hand over the
    pull-request link with pr-description's text.

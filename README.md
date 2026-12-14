@@ -23,6 +23,8 @@ Skills install into the current project by default; `-g` makes them available in
 
 **By hand:** copy a skill's folder (for example `plugins/click/skills/click/`) into the skills folder your tool reads, such as `.agents/skills/` in a project. Each skill folder is self-contained.
 
+**VS Code (GitHub Copilot agent mode):** copy skill folders into `.github/skills/` in a project, or `~/.copilot/skills/` for every project; VS Code also reads `.agents/skills/`. For standing rules, paste a plugin's always-on block (for example `plugins/deep-work-budget/skills/deep-work-budget/references/always-on.md`) into `.github/copilot-instructions.md`.
+
 **Claude Code plugin marketplace**, which also keeps whole plugins updated by version:
 
 ```
@@ -44,16 +46,16 @@ The agent answers with the concept's core mental model, its real terminology and
 
 | Plugin | Version | Skills | What it does |
 |---|---|---|---|
-| [foss-app-studio](plugins/foss-app-studio) | 0.10.0 | `app-studio`, `app-architect`, `frontend-design`, `privacy-first-foss`, `flashcard-maker` | Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene. `app-studio` runs the whole toolkit, together with dev-workflow and skill-workshop. |
-| [dev-workflow](plugins/dev-workflow) | 0.2.0 | `dev-workflow`, `github-best-practices`, `improve-project`, `tdd`, `isolate-first-debugging`, `pr-description`, `release-ready` | Coding practice for any repository: safe GitHub workflow with agents, audits, test-first changes, isolate-first debugging, PR text, release prep. `dev-workflow` loads what a task needs. |
+| [foss-app-studio](plugins/foss-app-studio) | 0.10.1 | `app-studio`, `app-architect`, `frontend-design`, `privacy-first-foss`, `flashcard-maker` | Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene. `app-studio` runs the whole toolkit, together with dev-workflow and skill-workshop. |
+| [dev-workflow](plugins/dev-workflow) | 0.3.0 | `dev-workflow`, `github-best-practices`, `improve-project`, `tdd`, `isolate-first-debugging`, `pr-description`, `release-ready` | Coding practice for any repository: safe GitHub workflow with agents, audits, test-first changes, isolate-first debugging, PR text, release prep. `dev-workflow` loads what a task needs. |
 | [skill-workshop](plugins/skill-workshop) | 0.1.0 | `observe`, `personalization-instructions` | Improve how agents are set up: skills that learn from work sessions, and instructions for any assistant. |
 | [simple-scripts](plugins/simple-scripts) | 0.4.0 | `simple-scripts`, `bash-simple`, `python-simple`, `html-simple` | Bash, Python and offline HTML written to be simple to read. `simple-scripts` loads the shared rules once, then the languages a task needs. |
-| [budget-guard](plugins/budget-guard) | 0.1.0 | `budget-guard`, `handoff-note` | Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, and compact handoff notes between sessions. |
+| [deep-work-budget](plugins/deep-work-budget) | 0.1.0 | `deep-work-budget`, `cost-levers`, `context-ledger`, `architecture-debugging`, `bisect-and-index`, `handoff-note` | Cut the cost of complex work on high-reasoning models without losing quality: fewer turns, a warm cache, model and effort routing, a context ledger, bisect before reading, architecture debugging. `deep-work-budget` loads what a task needs. |
 | [click](plugins/click) | 0.1.1 | `click` | Make a technical concept click: core mental model, real terms, a minimal trace. |
 | [proof-writer-ai](plugins/proof-writer-ai) | 0.2.1 | `proof-writer-ai` | Machine-readable mathematical proofs other AI models can verify and extend. |
 | [rag-chunk-prep](plugins/rag-chunk-prep) | 0.2.2 | `rag-chunk-prep` | Prepare JSON, JSONL and Markdown for retrieval indexes. |
 
-Plugins that were merged into others (`isolate-first-debugging`, `personalization-instructions`, `flashcard-maker`) are renamed in the catalogue, so existing installs move to the plugin that now holds them.
+Plugins that were merged into others (`isolate-first-debugging`, `personalization-instructions`, `flashcard-maker`, `budget-guard`) are renamed in the catalogue, so existing installs move to the plugin that now holds them.
 
 ## Layout
 
