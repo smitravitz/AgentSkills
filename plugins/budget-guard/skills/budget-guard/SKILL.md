@@ -9,12 +9,14 @@ Each model call re-sends the whole conversation, so the number of calls drives c
 
 ## What it saves, measured
 
-Opus 5.5, a 118-file repository, a regression 241 commits after the last good tag, 3 runs per setup. The results are in `references/benchmark.md`.
+Opus 5.5, a 118-file repository, a regression 241 commits after the last good tag, 3 runs per setup, every run fixed correctly. Method, all rounds and limits: `references/benchmark.md`.
 
-| Situation | Without these rules | With the always-on block |
-|---|---|---|
-| Commit message hides the cause | the agent reads history and chases decoys | one bisect call finds it |
-| Commit message names the cause | the agent reads it directly | bisect costs about the same |
+| Guilty commit | Setup | Calls | Input tokens |
+|---|---|---|---|
+| hidden behind an unrelated subject | no rules | 7.3 | 508k |
+| | always-on block | **4.3** (−41%) | **289k** (−43%) |
+| named by its subject | no rules | 6.0 | 419k |
+| | always-on block | **4.0** (−33%) | **267k** (−36%) |
 
 The always-on block in `references/always-on.md` is the main offering. Put it in standing instructions (`AGENTS.md`, `.github/copilot-instructions.md`, project instructions) so it costs no call to load. Loading this skill mid-task costs a call; in the benchmark, the loaded skill with its scripts cost more than the plain commands it describes.
 

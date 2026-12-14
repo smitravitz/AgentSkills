@@ -41,6 +41,22 @@ These results moved the recommendation from the scripts to the always-on block.
 
 A separate check on a 60-commit Python repository where the guilty edit keeps the file size (`RATE = 0.10` to `RATE = 0.01`): plain `git bisect run python3 check.py`, after the check had run once at HEAD, named a commit 6 before the real one. With `env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX="$(mktemp -d)"` in front of the check, it named the right commit. Checkouts set file times to the current second, so Python can treat old bytecode as current.
 
-## Round 3
+## Round 3: the reworked block
 
-Pending.
+All 15 runs started together, so cache conditions match. "Cost" weighs fresh input 1, cached input 0.1 and output 5, the usual price ratios; about 70k of each run's fresh input is the agent tool's fixed instructions, which no rule can shrink.
+
+| Scenario | Setup | Calls | Input tokens | Cost | Seconds | Per-run calls |
+|---|---|---|---|---|---|---|
+| S2 (hidden) | no rules | 7.3 | 508k | 126k | 21 | 6, 8, 8 |
+| S2 (hidden) | always-on block | **4.3** | **289k** | **96k** | 16 | 5, 4, 4 |
+| S2 (hidden) | skill listed by description | 5.7 | 383k | 109k | 18 | 6, 6, 5 |
+| S1 (named) | no rules | 6.0 | 419k | 116k | 18 | 7, 6, 5 |
+| S1 (named) | always-on block | **4.0** | **267k** | **94k** | 15 | 4, 4, 4 |
+
+- The always-on block cut calls by 41% and input tokens by 43% when the guilty commit was hidden, and by 33% and 36% when its subject named it. Weighted cost fell 23% and 19%; with a smaller fixed prompt than this tool's, the saving moves toward the token figures.
+- Every block run took the same path: one bisect call, one `git show`, one fix-and-test call, the reply.
+- Without rules, one of three S2 runs bisected on its own; the others read history and checked the decoy.
+- With the skill only listed, no run loaded it; the description alone led every run to bisect with the bytecode guard, at about half the block's saving.
+- All 15 runs fixed the bug at the same line with the tests untouched.
+
+Limits: one bug type, one generated repository, 3 runs per setup, one model. The 70k fixed prompt is this agent tool's; other tools differ.
