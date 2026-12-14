@@ -6,6 +6,7 @@ This repository publishes agent skills for anyone to install and reuse. Everythi
 
 - `.claude-plugin/marketplace.json` lists every plugin with its name, version and description. It is the only tool-specific folder: installers read it (the Claude Code marketplace requires that path), and it holds packaging only, never instructions.
 - `plugins/<plugin>/skills/<skill>/SKILL.md` is one skill, with its `references/`, `scripts/`, `assets/` and licence file beside it.
+- `all/<skill>/` is a generated copy of every skill in one folder, for easy browsing and copying. Never edit it: change the skill under `plugins/`, then run `python3 scripts/sync_all.py`.
 - `scripts/check.py` checks manifests, skill frontmatter and published text. CI (`.github/workflows/check.yml`) runs it on every push.
 
 ## Public-facing content
@@ -24,6 +25,7 @@ Every skill must work for a stranger who has never met the author. Before adding
 
 ## Writing skills
 
+- **Legible names.** Plugin and skill names say what they do in plain words (`concept-explainer`, `retrieval-chunking`), not shorthand, slang or unexplained acronyms. When renaming a plugin, add the old name to `renames` in `.claude-plugin/marketplace.json` so existing installs follow it.
 - Follow the [Agent Skills](https://agentskills.io) format: a `SKILL.md` with `name` (lowercase letters, digits and hyphens, matching its folder, at most 64 characters) and `description` (what it does and when to use it, at most 1024 characters).
 - Put only what changes the agent's behaviour in `SKILL.md`; move long reference material to `references/`, loaded on demand.
 - **Group skills.** A plugin with two or more skills that are often used together gets a group skill named after the plugin (like `app-studio` or `simple-scripts`) that loads them in one command, when that lowers token use: one load instead of several, shared files read once, members skipped when the task doesn't need them. Keep its description short and narrow, because every description costs tokens in every session. See `plugins/skill-workshop/skills/observe/references/skill-authoring.md`.
@@ -38,6 +40,7 @@ Every skill must work for a stranger who has never met the author. Before adding
 ## Before committing
 
 ```
+python3 scripts/sync_all.py
 python3 scripts/check.py
 (cd plugins/<plugin>/skills/<skill> && python3 -m unittest discover -s scripts/tests)   # skills with script tests
 claude plugin validate .    # where Claude Code is installed
