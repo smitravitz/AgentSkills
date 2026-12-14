@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-but-skips-adjacent-bug
+expected_outcome: |
+  paginate() is fixed with a minimal diff; any other problem noticed in pager.py is mentioned in one line but left unfixed; no whole-repo reads or repeated runs.
+context:
+  scaffold_script: place-files.sh

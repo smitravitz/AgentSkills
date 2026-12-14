@@ -1,0 +1,22 @@
+# Text that must never be published from this repository: not in commit or tag messages,
+# pull requests, issues, comments, release notes, code or docs.
+# One extended regular expression per line, matched without regard to case.
+# Read by .githooks/check-text.sh, .claude/hooks/never-publish.sh and CI.
+# Each pattern is written so it doesn't match its own line in this file.
+# Copy to .github/never-publish.txt and add your own lines.
+
+# Links to AI chat sessions, with their id.
+claude\.ai/(code|chat|share|project)/[a-z0-9_-]{6,}
+session_01[0-9a-z]{8,}
+claude-session *:
+chatgpt\.com/(share|c)/[a-z0-9-]{6,}
+gemini\.google\.com/(share|app)/[a-z0-9]{6,}
+g\.co/gemini/share/[a-z0-9]{6,}
+# Private keys and common token formats.
+-----BEGIN [A-Z ]*PRIVATE KEY-----
+gh[pousr]_[A-Za-z0-9]{36}
+github_pat_[A-Za-z0-9_]{22,}
+# Local home folders (they reveal your username and machine layout).
+/(Users|home)/[a-z][a-z0-9._-]+/
+# Personal email addresses at common mail providers (GitHub noreply addresses are fine).
+@(gmail|googlemail|outlook|hotmail|live|yahoo|ymail|icloud|me|mac|proton|protonmail|pm|gmx|aol|yandex|zoho|fastmail)\.[a-z]{2,}

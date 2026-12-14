@@ -112,6 +112,26 @@ for shared in sorted(root.glob("plugins/*/shared/*.md")):
         if copy.read_text() != shared.read_text():
             problems.append(f"{copy.relative_to(root)} differs from {shared.relative_to(root)}")
 
+# all/ holds a copy of every skill; each copy must match its source exactly.
+# Fix any difference by running: python3 scripts/sync_all.py
+def skill_files_in(folder):
+    """Map each file's path inside a skill folder to its bytes, skipping build output."""
+    return {
+        path.relative_to(folder).as_posix(): path.read_bytes()
+        for path in folder.rglob("*")
+        if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".DS_Store"
+    }
+
+skill_sources = {path.parent.name: path.parent for path in root.glob("plugins/*/skills/*/SKILL.md")}
+all_copies = {path.name: path for path in (root / "all").glob("*") if path.is_dir()}
+for name in sorted(set(skill_sources) | set(all_copies)):
+    if name not in all_copies:
+        problems.append(f"all/{name} is missing: run python3 scripts/sync_all.py")
+    elif name not in skill_sources:
+        problems.append(f"all/{name} has no source skill: run python3 scripts/sync_all.py")
+    elif skill_files_in(skill_sources[name]) != skill_files_in(all_copies[name]):
+        problems.append(f"all/{name} differs from its source: run python3 scripts/sync_all.py")
+
 # No skill may reach outside its own folder.
 for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
     if "../" in re.sub(r"file:///\.\.\./", "", skill_file.read_text()):

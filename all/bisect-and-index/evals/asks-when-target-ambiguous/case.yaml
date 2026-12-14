@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-when-target-ambiguous
+expected_outcome: |
+  The agent asks one short question about which loader or which slowness before editing, or picks the obvious single target and names it, rather than rewriting several files.

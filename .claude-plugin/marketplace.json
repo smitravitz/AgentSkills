@@ -127,10 +127,10 @@
       ]
     },
     {
-      "name": "click",
-      "source": "./plugins/click",
-      "version": "0.1.1",
-      "description": "Make a technical concept click without dumbing it down: core mental model, real terminology, a minimal trace. Use /click (re-explain last answer's concept) or /click TOPIC, or when the user asks for intuition or a mental model.",
+      "name": "concept-explainer",
+      "source": "./plugins/concept-explainer",
+      "version": "0.2.0",
+      "description": "Make a technical concept click without dumbing it down: core mental model, real terminology, a minimal trace. Use /concept-explainer (re-explain last answer's concept) or /concept-explainer TOPIC, or when the user asks for intuition or a mental model.",
       "author": {
         "name": "smitravitz"
       },
@@ -155,9 +155,9 @@
       ]
     },
     {
-      "name": "rag-chunk-prep",
-      "source": "./plugins/rag-chunk-prep",
-      "version": "0.2.2",
+      "name": "retrieval-chunking",
+      "source": "./plugins/retrieval-chunking",
+      "version": "0.3.0",
       "description": "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to any RAG (retrieval-augmented generation) index, such as Azure AI Foundry, Azure AI Search or another vector store.",
       "author": {
         "name": "smitravitz"
@@ -174,6 +174,8 @@
     "isolate-first-debugging": "dev-workflow",
     "personalization-instructions": "skill-workshop",
     "flashcard-maker": "foss-app-studio",
-    "budget-guard": "deep-work-budget"
+    "budget-guard": "deep-work-budget",
+    "click": "concept-explainer",
+    "rag-chunk-prep": "retrieval-chunking"
   }
 }
