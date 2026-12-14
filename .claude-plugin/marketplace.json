@@ -7,8 +7,15 @@
   "plugins": [
     {
       "name": "foss-app-studio",
-      "source": "./plugins/foss-app-studio",
-      "version": "0.10.1",
+      "source": "./",
+      "skills": [
+        "./skills/app-architect",
+        "./skills/app-studio",
+        "./skills/flashcard-maker",
+        "./skills/frontend-design",
+        "./skills/privacy-first-foss"
+      ],
+      "version": "0.10.2",
       "description": "Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene, an offline flashcard-game recipe, and app-studio, which runs the whole toolkit with the dev-workflow and skill-workshop plugins.",
       "author": {
         "name": "smitravitz"
@@ -33,8 +40,17 @@
     },
     {
       "name": "dev-workflow",
-      "source": "./plugins/dev-workflow",
-      "version": "0.3.0",
+      "source": "./",
+      "skills": [
+        "./skills/dev-workflow",
+        "./skills/github-best-practices",
+        "./skills/improve-project",
+        "./skills/isolate-first-debugging",
+        "./skills/pr-description",
+        "./skills/release-ready",
+        "./skills/tdd"
+      ],
+      "version": "0.3.1",
       "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, PR descriptions and release prep, with dev-workflow to load them together.",
       "author": {
         "name": "smitravitz"
@@ -58,8 +74,12 @@
     },
     {
       "name": "skill-workshop",
-      "source": "./plugins/skill-workshop",
-      "version": "0.1.0",
+      "source": "./",
+      "skills": [
+        "./skills/observe",
+        "./skills/personalization-instructions"
+      ],
+      "version": "0.1.1",
       "description": "Improve how agents are set up: observe work sessions for skill improvements, and write or audit personalization instructions for any assistant.",
       "author": {
         "name": "smitravitz"
@@ -80,8 +100,14 @@
     },
     {
       "name": "simple-scripts",
-      "source": "./plugins/simple-scripts",
-      "version": "0.4.0",
+      "source": "./",
+      "skills": [
+        "./skills/bash-simple",
+        "./skills/html-simple",
+        "./skills/python-simple",
+        "./skills/simple-scripts"
+      ],
+      "version": "0.4.1",
       "description": "Bash, Python and offline HTML written to be simple to read: plain top-to-bottom flow, readable names, nothing clever, explained inline. Shared rules live in one file that every skill loads.",
       "author": {
         "name": "smitravitz"
@@ -102,8 +128,16 @@
     },
     {
       "name": "deep-work-budget",
-      "source": "./plugins/deep-work-budget",
-      "version": "0.1.1",
+      "source": "./",
+      "skills": [
+        "./skills/architecture-debugging",
+        "./skills/bisect-and-index",
+        "./skills/context-ledger",
+        "./skills/cost-levers",
+        "./skills/deep-work-budget",
+        "./skills/handoff-note"
+      ],
+      "version": "0.1.2",
       "description": "Cut the cost of complex work on high-reasoning models without losing quality: cost levers (turns, cache, model and effort routing, tool overhead), a context ledger with a zero-token staleness check, benchmarked git bisect and a code index, architecture debugging, handoff notes, and deep-work-budget to load them together.",
       "author": {
         "name": "smitravitz"
@@ -128,8 +162,11 @@
     },
     {
       "name": "concept-explainer",
-      "source": "./plugins/concept-explainer",
-      "version": "0.2.0",
+      "source": "./",
+      "skills": [
+        "./skills/concept-explainer"
+      ],
+      "version": "0.2.1",
       "description": "Make a technical concept click without dumbing it down: core mental model, real terminology, a minimal trace. Use /concept-explainer (re-explain last answer's concept) or /concept-explainer TOPIC, or when the user asks for intuition or a mental model.",
       "author": {
         "name": "smitravitz"
@@ -142,8 +179,11 @@
     },
     {
       "name": "proof-writer-ai",
-      "source": "./plugins/proof-writer-ai",
-      "version": "0.2.1",
+      "source": "./",
+      "skills": [
+        "./skills/proof-writer-ai"
+      ],
+      "version": "0.2.2",
       "description": "Writes rigorous, machine-readable mathematical proofs and model specifications built for other AI models to consume, verify, and extend: stable IDs, a YAML dependency manifest, status and confidence labels on every fact, and reproducible check scripts.",
       "author": {
         "name": "smitravitz"
@@ -156,8 +196,11 @@
     },
     {
       "name": "retrieval-chunking",
-      "source": "./plugins/retrieval-chunking",
-      "version": "0.3.0",
+      "source": "./",
+      "skills": [
+        "./skills/retrieval-chunking"
+      ],
+      "version": "0.3.1",
       "description": "Prepare JSON, JSONL and Markdown for retrieval: structure-aligned chunks with breadcrumbs, expanded acronyms, flattened records. Use before uploading to any RAG (retrieval-augmented generation) index, such as Azure AI Foundry, Azure AI Search or another vector store.",
       "author": {
         "name": "smitravitz"
