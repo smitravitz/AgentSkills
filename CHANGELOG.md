@@ -13,6 +13,9 @@ Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepacha
 - The catalogue maps both old names to the new plugins, so existing installs follow them.
 - AGENTS.md: plugin and skill names must be legible words, not shorthand.
 
+### Fixed
+- deep-work-budget 0.1.1: `code_index.py` no longer loses the index, or crashes with "no such table", when a git hook and a query create a new index at the same moment. This also fixes the intermittent CI failure in `test_a_commit_refreshes_the_index`.
+
 ## 2026-12-14 (deep-work-budget)
 
 ### Added

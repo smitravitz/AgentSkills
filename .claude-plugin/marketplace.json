@@ -103,7 +103,7 @@
     {
       "name": "deep-work-budget",
       "source": "./plugins/deep-work-budget",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Cut the cost of complex work on high-reasoning models without losing quality: cost levers (turns, cache, model and effort routing, tool overhead), a context ledger with a zero-token staleness check, benchmarked git bisect and a code index, architecture debugging, handoff notes, and deep-work-budget to load them together.",
       "author": {
         "name": "smitravitz"

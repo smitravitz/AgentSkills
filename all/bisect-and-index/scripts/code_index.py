@@ -236,19 +236,28 @@ def git_busy(root):
     return False
 
 
+SCHEMA = (
+    "DROP TABLE IF EXISTS files",
+    "DROP TABLE IF EXISTS symbols",
+    "CREATE TABLE files (path TEXT PRIMARY KEY, mtime INTEGER, size INTEGER)",
+    "CREATE TABLE symbols (name TEXT, qualname TEXT, kind TEXT, path TEXT, line INTEGER, end_line INTEGER)",
+    "CREATE INDEX symbols_name ON symbols(name)",
+    "CREATE INDEX symbols_qualname ON symbols(qualname)",
+    "CREATE INDEX symbols_path ON symbols(path, line)",
+)
+
+
 def open_db(db_path):
     con = sqlite3.connect(db_path, timeout=60)
     if con.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
-        con.executescript("""
-            DROP TABLE IF EXISTS files;
-            DROP TABLE IF EXISTS symbols;
-            CREATE TABLE files (path TEXT PRIMARY KEY, mtime INTEGER, size INTEGER);
-            CREATE TABLE symbols (name TEXT, qualname TEXT, kind TEXT, path TEXT, line INTEGER, end_line INTEGER);
-            CREATE INDEX symbols_name ON symbols(name);
-            CREATE INDEX symbols_qualname ON symbols(qualname);
-            CREATE INDEX symbols_path ON symbols(path, line);
-        """)
-        con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+        # Take the write lock, then check again: a hook and a query can open a new
+        # index at the same moment, and only the first may create the tables, or the
+        # second would drop what the first has already indexed.
+        con.execute("BEGIN IMMEDIATE")
+        if con.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
+            for statement in SCHEMA:
+                con.execute(statement)
+            con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         con.commit()
     return con
 
