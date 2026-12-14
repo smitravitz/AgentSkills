@@ -35,7 +35,7 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "version": "0.3.0",
-      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, benchmarked git bisect and a code index for large repositories, PR descriptions and release prep, with dev-workflow to load them together.",
+      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, PR descriptions and release prep, with dev-workflow to load them together.",
       "author": {
         "name": "smitravitz"
       },
@@ -46,8 +46,7 @@
         "git-hooks",
         "tdd",
         "debugging",
-        "audit",
-        "bisect"
+        "audit"
       ],
       "category": "development",
       "tags": [
@@ -102,25 +101,29 @@
       ]
     },
     {
-      "name": "session-context",
-      "source": "./plugins/session-context",
+      "name": "deep-work-budget",
+      "source": "./plugins/deep-work-budget",
       "version": "0.1.0",
-      "description": "Stop complex projects being re-derived each session: a version-controlled context ledger of hard-won conclusions with a zero-token staleness check, compact handoff notes, and session-context to load both.",
+      "description": "Cut the cost of complex work on high-reasoning models without losing quality: cost levers (turns, cache, model and effort routing, tool overhead), a context ledger with a zero-token staleness check, benchmarked git bisect and a code index, architecture debugging, handoff notes, and deep-work-budget to load them together.",
       "author": {
         "name": "smitravitz"
       },
       "category": "productivity",
       "tags": [
+        "token-efficiency",
         "context",
-        "handoff",
-        "token-efficiency"
+        "debugging",
+        "cost"
       ],
       "keywords": [
-        "context",
-        "handoff",
-        "memory",
         "tokens",
-        "documentation"
+        "cost",
+        "prompt-caching",
+        "model-routing",
+        "context",
+        "bisect",
+        "debugging",
+        "architecture"
       ]
     },
     {
@@ -171,6 +174,6 @@
     "isolate-first-debugging": "dev-workflow",
     "personalization-instructions": "skill-workshop",
     "flashcard-maker": "foss-app-studio",
-    "budget-guard": "session-context"
+    "budget-guard": "deep-work-budget"
   }
 }

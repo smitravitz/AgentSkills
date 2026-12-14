@@ -37,8 +37,8 @@ At the step that needs them:
    search in a large repository. Skip it otherwise.
 
 `app-architect`, `frontend-design` and `privacy-first-foss` ship in the foss-app-studio plugin;
-`github-best-practices`, `improve-project`, `tdd` and `bisect-and-index` in dev-workflow; `observe` in
-skill-workshop. Where a tool namespaces skills by plugin, use the prefixed names
+`github-best-practices`, `improve-project` and `tdd` in dev-workflow; `observe` in
+skill-workshop; `bisect-and-index` in deep-work-budget. Where a tool namespaces skills by plugin, use the prefixed names
 (`dev-workflow:tdd`, `skill-workshop:observe`, and so on). If a skill isn't installed, say which
 plugin provides it and carry on with the rest.
 

@@ -72,7 +72,7 @@ Do not survey the whole codebase to fill the ledger; that spends up front what t
 
 ## Running it on a cheaper model
 
-Only one step needs the strongest reasoning model: deciding a fact is true, which happens during the real work, with the evidence already in context. Every other step is clerical and suits a smaller, cheaper model (for example a Haiku- or Sonnet-class model), either as the session's model or as a sub-agent where the agent tool allows choosing one:
+Only one step needs the strongest reasoning model: deciding a fact is true, which happens during the real work, with the evidence already in context. Every other step is clerical and suits a smaller, cheaper model (a small or mid-tier model from any provider), either as the session's model or as a sub-agent where the agent tool allows choosing one:
 
 | Step | Model |
 |---|---|

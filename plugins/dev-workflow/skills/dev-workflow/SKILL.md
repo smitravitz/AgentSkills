@@ -1,6 +1,6 @@
 ---
 name: "dev-workflow"
-description: "Run the whole dev-workflow toolkit on one coding task in a single command: safe GitHub workflow, a survey of the code it touches, test-first changes, isolate-first debugging, bisecting regressions, PR text and release prep. Use only when the user invokes /dev-workflow, or asks for the whole dev workflow or all the dev-workflow skills."
+description: "Run the whole dev-workflow toolkit on one coding task in a single command: safe GitHub workflow, a survey of the code it touches, test-first changes, isolate-first debugging, PR text and release prep. Use only when the user invokes /dev-workflow, or asks for the whole dev workflow or all the dev-workflow skills."
 ---
 
 # Dev Workflow
@@ -20,8 +20,8 @@ work order starts, so skills for later steps cost nothing if the task ends early
 3. `tdd`: when the task adds or changes behaviour.
 4. `isolate-first-debugging`: when the task starts from a bug, an error, a failing test or a
    broken build.
-5. `bisect-and-index`: when a bug is a regression with a known-good commit or tag, or a search
-   in a large repository returns more than a screen.
+5. `bisect-and-index` (deep-work-budget plugin, where installed): when a bug is a regression
+   with a known-good commit or tag, or a search in a large repository returns more than a screen.
 6. `pr-description`: when the task ends in a pull request, at the ship step.
 7. `release-ready`: when the task is a release, a version bump, a tag, or making a repository
    public.

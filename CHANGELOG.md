@@ -2,17 +2,23 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
-## 2026-12-14 (session-context)
+## 2026-12-14 (deep-work-budget)
 
 ### Added
-- session-context 0.1.0: `context-ledger`, a version-controlled folder of markdown files holding conclusions that were expensive to reach (invariants, decisions, dead ends), with `ledger_check.py` to flag stale, oversized or unindexed files at no token cost and `references/automation.md` to run it from a git hook, CI or session start; clerical upkeep can run on a cheaper model while new facts are decided by the strongest one. `handoff-note` moves here from budget-guard, and `session-context` loads both.
-- dev-workflow 0.3.0: `bisect-and-index`, formerly the `budget-guard` skill: benchmarked `git bisect run` rules, `bisect.sh`, `focus_pack.py` and `code_index.py`. The `dev-workflow` group loads it for regressions and large-repository searches.
+- deep-work-budget 0.1.0, a standalone toolkit for cutting the cost of complex work on high-reasoning models, usable in any agent tool that reads `SKILL.md` folders, VS Code included:
+  - `cost-levers`: fewer turns, a cache-friendly session, model and effort matched to each step, sub-agent and advisor delegation, trimmed tool overhead, batch pricing, cost measured per solved problem; sources in `references/evidence.md`.
+  - `context-ledger`: a version-controlled folder of hard-won project conclusions, with `ledger_check.py` to flag stale, oversized or unindexed files at no token cost and `references/automation.md` to run it from a git hook, CI or session start. Clerical upkeep can run on a cheaper model; new facts are decided by the strongest one.
+  - `architecture-debugging`: cross-component faults bisected in space, time and conditions with local checks, invariants tested at boundaries, conclusions recorded in the ledger.
+  - `bisect-and-index`, formerly the `budget-guard` skill: benchmarked `git bisect run` rules, `bisect.sh`, `focus_pack.py` and `code_index.py`.
+  - `handoff-note`, moved from budget-guard.
+  - `deep-work-budget`, a group skill that loads the others when a step needs them, and an always-on block for standing instructions.
+- README: installing skills in VS Code.
 
 ### Changed
-- foss-app-studio 0.10.1: `app-studio` loads `bisect-and-index` from dev-workflow in place of `budget-guard`.
+- dev-workflow 0.3.0 and foss-app-studio 0.10.1: their group skills load `bisect-and-index` from deep-work-budget in place of `budget-guard`.
 
 ### Removed
-- The budget-guard plugin. Its skills moved to dev-workflow and session-context; the catalogue renames `budget-guard` → session-context so existing installs keep `handoff-note`.
+- The budget-guard plugin. The catalogue renames it to deep-work-budget, so existing installs follow its skills.
 
 ## 2026-12-13 (budget-guard)
 
