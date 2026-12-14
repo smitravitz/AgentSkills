@@ -103,8 +103,8 @@
     {
       "name": "budget-guard",
       "source": "./plugins/budget-guard",
-      "version": "0.1.0",
-      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, and compact handoff notes between sessions.",
+      "version": "0.2.0",
+      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, compact handoff notes between sessions, and a context ledger so complex projects aren't re-derived each session.",
       "author": {
         "name": "smitravitz"
       },
