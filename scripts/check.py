@@ -26,33 +26,66 @@ chat_link = re.compile(
 # Skill names follow the Agent Skills rules: lowercase letters, digits, hyphens.
 skill_name_rule = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
-# Every marketplace entry must point at a plugin folder and carry its metadata.
+# skills/<skill>/ is the only source of each skill. Every marketplace entry
+# lists its skills there, and every skill belongs to at least one plugin.
 marketplace = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())
-listed = set()
+skill_sources = {path.parent.name: path.parent for path in root.glob("skills/*/SKILL.md")}
+plugin_skills = {}
 for entry in marketplace["plugins"]:
     name = entry["name"]
-    listed.add(name)
-    plugin_folder = root / entry["source"]
-    if not (plugin_folder / "skills").is_dir():
-        problems.append(f"{name}: no skills/ folder at {entry['source']}")
-    if plugin_folder.name != name:
-        problems.append(f"{name}: folder is named {plugin_folder.name!r}")
+    if entry.get("source") != "./":
+        problems.append(f"{name}: source must be \"./\", with its skills listed in \"skills\"")
+    names = []
+    for path in entry.get("skills", []):
+        skill = pathlib.PurePosixPath(path).name
+        if path != f"./skills/{skill}" or skill not in skill_sources:
+            problems.append(f"{name}: {path} is not a folder in skills/")
+        names.append(skill)
+    if not names:
+        problems.append(f"{name}: marketplace entry lists no skills")
+    plugin_skills[name] = names
     if not re.match(r"^\d+\.\d+\.\d+$", entry.get("version", "")):
         problems.append(f"{name}: marketplace entry needs a semantic version")
     if not entry.get("description"):
         problems.append(f"{name}: marketplace entry needs a description")
 
+for skill in sorted(set(skill_sources) - {s for names in plugin_skills.values() for s in names}):
+    problems.append(f"skills/{skill} belongs to no plugin in marketplace.json")
+
 # Plugin metadata lives only in marketplace.json, so there is one place to edit.
-for stray in sorted(root.glob("plugins/*/.claude-plugin")):
+for stray in sorted(root.glob("plugins/*/.claude-plugin")) + sorted(root.glob("skills/*/.claude-plugin")):
     problems.append(f"{stray.relative_to(root)}: move its metadata into marketplace.json")
 
-# Every plugin folder must be listed in the marketplace.
+# plugins/<plugin>/ arranges the skills by plugin: a hand-written README.md and a
+# generated copy of each skill. The README also keeps GitHub from folding a
+# one-skill plugin's folder path into one line.
+def skill_files_in(folder):
+    """Map each file's path inside a skill folder to its bytes, skipping build output."""
+    return {
+        path.relative_to(folder).as_posix(): path.read_bytes()
+        for path in folder.rglob("*")
+        if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".DS_Store"
+    }
+
+sync_hint = "run python3 scripts/sync_plugins.py"
 for folder in sorted((root / "plugins").iterdir()):
-    if folder.is_dir() and folder.name not in listed:
-        problems.append(f"plugins/{folder.name} is not listed in marketplace.json")
+    if folder.is_dir() and folder.name not in plugin_skills:
+        problems.append(f"plugins/{folder.name} is not in marketplace.json: {sync_hint}")
+for plugin, names in sorted(plugin_skills.items()):
+    plugin_folder = root / "plugins" / plugin
+    if not (plugin_folder / "README.md").is_file():
+        problems.append(f"plugins/{plugin}/README.md is missing")
+    copies = {path.name for path in plugin_folder.glob("*") if path.is_dir()}
+    for skill in sorted(copies - set(names)):
+        problems.append(f"plugins/{plugin}/{skill} is not in the plugin: {sync_hint}")
+    for skill in names:
+        if skill not in copies:
+            problems.append(f"plugins/{plugin}/{skill} is missing: {sync_hint}")
+        elif skill in skill_sources and skill_files_in(skill_sources[skill]) != skill_files_in(plugin_folder / skill):
+            problems.append(f"plugins/{plugin}/{skill} differs from skills/{skill}: {sync_hint}")
 
 # Every SKILL.md needs frontmatter with a valid name that matches its folder.
-for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
+for skill_file in sorted(root.glob("skills/*/SKILL.md")):
     text = skill_file.read_text()
     where = skill_file.relative_to(root)
     if not text.startswith("---\n"):
@@ -83,7 +116,7 @@ personal_text = re.compile(
     + r"|[A-Za-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|gmx|aol)\.[a-z]{2,}",
     re.IGNORECASE,
 )
-skill_files = list(root.glob("plugins/*/skills/**/*")) + list(root.glob("plugins/*/shared/**/*"))
+skill_files = list(root.glob("skills/**/*")) + list(root.glob("shared/**/*"))
 for path in sorted(skill_files):
     if not path.is_file() or path.name.upper().startswith("LICENSE"):
         continue
@@ -105,35 +138,16 @@ for path in sorted(skill_files):
         if harness_only.search(line):
             problems.append(f"{path.relative_to(root)}:{number}: names one tool's internal tool")
 
-# A skill must be self-contained, so shared files are copied into each skill.
-# Every copy must match its source.
-for shared in sorted(root.glob("plugins/*/shared/*.md")):
-    for copy in sorted(shared.parent.parent.glob(f"skills/*/references/{shared.name}")):
-        if copy.read_text() != shared.read_text():
+# A skill must be self-contained, so a file shared by a plugin's skills lives in
+# shared/<plugin>/ and is copied into each skill's references/. Every copy must match.
+for shared in sorted(root.glob("shared/*/*.md")):
+    for skill in plugin_skills.get(shared.parent.name, []):
+        copy = root / "skills" / skill / "references" / shared.name
+        if copy.exists() and copy.read_text() != shared.read_text():
             problems.append(f"{copy.relative_to(root)} differs from {shared.relative_to(root)}")
 
-# all/ holds a copy of every skill; each copy must match its source exactly.
-# Fix any difference by running: python3 scripts/sync_all.py
-def skill_files_in(folder):
-    """Map each file's path inside a skill folder to its bytes, skipping build output."""
-    return {
-        path.relative_to(folder).as_posix(): path.read_bytes()
-        for path in folder.rglob("*")
-        if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".DS_Store"
-    }
-
-skill_sources = {path.parent.name: path.parent for path in root.glob("plugins/*/skills/*/SKILL.md")}
-all_copies = {path.name: path for path in (root / "all").glob("*") if path.is_dir()}
-for name in sorted(set(skill_sources) | set(all_copies)):
-    if name not in all_copies:
-        problems.append(f"all/{name} is missing: run python3 scripts/sync_all.py")
-    elif name not in skill_sources:
-        problems.append(f"all/{name} has no source skill: run python3 scripts/sync_all.py")
-    elif skill_files_in(skill_sources[name]) != skill_files_in(all_copies[name]):
-        problems.append(f"all/{name} differs from its source: run python3 scripts/sync_all.py")
-
 # No skill may reach outside its own folder.
-for skill_file in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
+for skill_file in sorted(root.glob("skills/*/SKILL.md")):
     if "../" in re.sub(r"file:///\.\.\./", "", skill_file.read_text()):
         problems.append(f"{skill_file.relative_to(root)}: refers outside its own folder (../)")
 

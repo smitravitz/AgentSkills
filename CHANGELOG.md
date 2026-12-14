@@ -2,6 +2,16 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
+## 2026-12-14 (flat skills layout)
+
+### Changed
+- Every skill now lives once, in `skills/<skill>/`. Each catalogue entry has `"source": "./"` and lists its skills there, so installers read one flat folder; installed skills and their names are unchanged. Every plugin gets a patch release for the new layout: foss-app-studio 0.10.2, dev-workflow 0.3.1, skill-workshop 0.1.1, simple-scripts 0.4.1, deep-work-budget 0.1.2, concept-explainer 0.2.1, proof-writer-ai 0.2.2, retrieval-chunking 0.3.1.
+- `plugins/<plugin>/` arranges the skills by plugin: a README and a generated copy of each skill, with no inner `skills/` folder, so no path repeats a name. `scripts/sync_plugins.py` regenerates the copies and `scripts/check.py` fails while one differs.
+- Shared files move to `shared/<plugin>/`. concept-explainer, proof-writer-ai and retrieval-chunking gain READMEs.
+
+### Removed
+- `all/` and `scripts/sync_all.py`: `skills/` now holds every skill in one place.
+
 ## 2026-12-14 (legible plugin names)
 
 ### Added

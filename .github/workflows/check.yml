@@ -20,7 +20,7 @@ jobs:
       - name: Run skill script tests
         run: |
           pip install --quiet pyyaml
-          for tests in plugins/*/skills/*/scripts/tests; do
+          for tests in skills/*/scripts/tests; do
             echo "== $tests"
             (cd "$tests/../.." && python3 -m unittest discover -s scripts/tests) || exit 1
           done

@@ -22,7 +22,7 @@ Cut the cost of complex work on high-reasoning models without losing quality. Th
 
 ## Always-on rules
 
-The largest saving costs nothing to load: paste the block in `skills/deep-work-budget/references/always-on.md` into `AGENTS.md`, `.github/copilot-instructions.md` or a tool's personal instructions. Keep it unchanged during a session, since editing standing instructions discards the prompt cache.
+The largest saving costs nothing to load: paste the block in `deep-work-budget/references/always-on.md` into `AGENTS.md`, `.github/copilot-instructions.md` or a tool's personal instructions. Keep it unchanged during a session, since editing standing instructions discards the prompt cache.
 
 ## Where the savings come from
 
@@ -34,10 +34,10 @@ The largest saving costs nothing to load: paste the block in `skills/deep-work-b
 | Advisor pattern | A mid-tier executor consulting a stronger advisor scored higher than the executor alone at 11.9% lower cost per task ([The advisor strategy](https://claude.com/blog/the-advisor-strategy)) |
 | Deferred tool loading | Loading tool definitions on demand cut their overhead by over 85% in published examples ([GitHub Copilot CLI: tool search](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search)) |
 | Batch pricing | Work that can wait costs about half as much through a batch API ([Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)) |
-| Bisect before reading | Benchmarked: 33–41% fewer model calls and 36–43% fewer input tokens on a regression (`skills/bisect-and-index/references/benchmark.md`) |
+| Bisect before reading | Benchmarked: 33–41% fewer model calls and 36–43% fewer input tokens on a regression (`bisect-and-index/references/benchmark.md`) |
 | A context ledger | Removes re-orientation reading and repeated dead ends at the start of each session; not yet benchmarked |
 
-The full list with sources is in `skills/cost-levers/references/evidence.md`. Figures are from single studies or vendor reports: measure cost per solved problem on your own work before and after adopting each lever.
+The full list with sources is in `cost-levers/references/evidence.md`. Figures are from single studies or vendor reports: measure cost per solved problem on your own work before and after adopting each lever.
 
 ## Requirements
 
