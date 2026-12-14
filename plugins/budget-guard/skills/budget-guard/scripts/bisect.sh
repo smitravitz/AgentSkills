@@ -98,9 +98,13 @@ pack="$(mktemp "${TMPDIR:-/tmp}/focus-pack.XXXXXX")"
 mv "$pack" "$pack.md"
 pack="$pack.md"
 python3 "$script_dir/focus_pack.py" "$first_bad" --command "${cmd[*]}" --output "$bad_output" >"$pack"
-echo "First bad commit: $(git log -1 --format='%h %s (%ad)' --date=short "$first_bad")"
+# Details first, the three lines that matter last: output is often cut with "| tail".
+definitions="$(awk '/^## /{show = ($0 == "## Changed definitions")} show && /^- /' "$pack")"
+count=$(printf '%s\n' "$definitions" | grep -c .)
+echo "Changed definitions ($count):"
+printf '%s\n' "$definitions" | head -n 8
+[ "$count" -gt 8 ] && echo "  ... $((count - 8)) more in the pack"
+sed -n 's/^- \(.*\): `git show.*$/Left out of the pack: \1/p' "$pack"
 echo "Ran the check $tested times in ${elapsed}s. Full log: $log"
-echo "Focus pack ($(wc -l <"$pack" | tr -d ' ') lines): $pack"
-awk '/^## /{show = ($0 == "## Changed definitions")} show && /^- /' "$pack"
-sed -n 's/^### \(.*\) (\(.*\))$/  diff: \1 (\2)/p' "$pack"
-sed -n 's/^- \(.*\): `git show.*$/  left out: \1/p' "$pack"
+echo "First bad commit: $(git log -1 --format='%h %s (%ad)' --date=short "$first_bad")"
+echo "Focus pack ($(wc -l <"$pack" | tr -d ' ') lines), read it next: $pack"

@@ -77,7 +77,7 @@ class BisectTest(unittest.TestCase):
         self.assertEqual(git(self.repo, "symbolic-ref", "--short", "HEAD").strip(), "main")
         self.assertEqual(git(self.repo, "status", "--porcelain"), "")
 
-        pack = Path(re.search(r"Focus pack \(\d+ lines\): (\S+)", result.stdout).group(1)).read_text()
+        pack = Path(re.search(r"Focus pack \(\d+ lines\), read it next: (\S+)", result.stdout).group(1)).read_text()
         self.assertIn("AssertionError: expected 180, got 198.0", pack)
         self.assertIn("- shop/pricing.py: `RATE`", pack)
         self.assertIn("total = total - total * RATE", pack)  # where the changed name is used
