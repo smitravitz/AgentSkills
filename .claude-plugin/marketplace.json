@@ -8,7 +8,7 @@
     {
       "name": "foss-app-studio",
       "source": "./plugins/foss-app-studio",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "description": "Build privacy-first FOSS apps: principled architecture, distinctive UI, F-Droid-ready privacy hygiene, an offline flashcard-game recipe, and app-studio, which runs the whole toolkit with the dev-workflow and skill-workshop plugins.",
       "author": {
         "name": "smitravitz"
@@ -34,8 +34,8 @@
     {
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
-      "version": "0.2.0",
-      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, PR descriptions and release prep, with dev-workflow to load them together.",
+      "version": "0.3.0",
+      "description": "Day-to-day coding practice for any repository: safe GitHub workflow with agents, read-only project audits, test-driven development, isolate-first debugging, benchmarked git bisect and a code index for large repositories, PR descriptions and release prep, with dev-workflow to load them together.",
       "author": {
         "name": "smitravitz"
       },
@@ -46,7 +46,8 @@
         "git-hooks",
         "tdd",
         "debugging",
-        "audit"
+        "audit",
+        "bisect"
       ],
       "category": "development",
       "tags": [
@@ -101,24 +102,25 @@
       ]
     },
     {
-      "name": "budget-guard",
-      "source": "./plugins/budget-guard",
-      "version": "0.2.0",
-      "description": "Benchmarked rules that cut agent calls on regressions by a third or more: plain git bisect run with a stale-bytecode guard, then only the guilty commit. Optional scripts for unattended bisects and large-repository code search, compact handoff notes between sessions, and a context ledger so complex projects aren't re-derived each session.",
+      "name": "session-context",
+      "source": "./plugins/session-context",
+      "version": "0.1.0",
+      "description": "Stop complex projects being re-derived each session: a version-controlled context ledger of hard-won conclusions with a zero-token staleness check, compact handoff notes, and session-context to load both.",
       "author": {
         "name": "smitravitz"
       },
       "category": "productivity",
       "tags": [
-        "token-efficiency",
-        "scope-control"
+        "context",
+        "handoff",
+        "token-efficiency"
       ],
       "keywords": [
-        "tokens",
-        "cost",
-        "scope",
         "context",
-        "efficiency"
+        "handoff",
+        "memory",
+        "tokens",
+        "documentation"
       ]
     },
     {
@@ -168,6 +170,7 @@
   "renames": {
     "isolate-first-debugging": "dev-workflow",
     "personalization-instructions": "skill-workshop",
-    "flashcard-maker": "foss-app-studio"
+    "flashcard-maker": "foss-app-studio",
+    "budget-guard": "session-context"
   }
 }

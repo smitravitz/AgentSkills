@@ -1,9 +1,9 @@
 ---
-name: budget-guard
+name: bisect-and-index
 description: "Cut agent cost on regressions and large repositories with local commands instead of model calls. For a regression with a known-good commit: run git bisect run with the failing test (Python: set PYTHONPYCACHEPREFIX to an empty temporary folder, or stale bytecode can blame the wrong commit), then read only git show of the result. Load for the always-on rules, bisect pitfalls and the optional scripts: unattended bisect with a focus pack, and a self-refreshing code index."
 ---
 
-# budget-guard
+# bisect-and-index
 
 Each model call re-sends the whole conversation, so the number of calls drives cost. A command run locally costs no tokens however long it runs. The rules below move mechanical searches out of the model loop.
 

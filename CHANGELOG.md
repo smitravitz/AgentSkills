@@ -2,10 +2,17 @@
 
 Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepachangelog.com), versions: [Semantic Versioning](https://semver.org).
 
-## 2026-12-14 (context-ledger)
+## 2026-12-14 (session-context)
 
 ### Added
-- budget-guard 0.2.0: `context-ledger` skill, a version-controlled folder of markdown files holding conclusions that were expensive to reach (invariants, decisions, dead ends), with `ledger_check.py` to flag stale, oversized or unindexed files. `references/automation.md` runs the check from a git hook, CI or session start at no token cost. Upkeep is split so clerical steps can run on a cheaper model while new facts are decided by the strongest one.
+- session-context 0.1.0: `context-ledger`, a version-controlled folder of markdown files holding conclusions that were expensive to reach (invariants, decisions, dead ends), with `ledger_check.py` to flag stale, oversized or unindexed files at no token cost and `references/automation.md` to run it from a git hook, CI or session start; clerical upkeep can run on a cheaper model while new facts are decided by the strongest one. `handoff-note` moves here from budget-guard, and `session-context` loads both.
+- dev-workflow 0.3.0: `bisect-and-index`, formerly the `budget-guard` skill: benchmarked `git bisect run` rules, `bisect.sh`, `focus_pack.py` and `code_index.py`. The `dev-workflow` group loads it for regressions and large-repository searches.
+
+### Changed
+- foss-app-studio 0.10.1: `app-studio` loads `bisect-and-index` from dev-workflow in place of `budget-guard`.
+
+### Removed
+- The budget-guard plugin. Its skills moved to dev-workflow and session-context; the catalogue renames `budget-guard` → session-context so existing installs keep `handoff-note`.
 
 ## 2026-12-13 (budget-guard)
 

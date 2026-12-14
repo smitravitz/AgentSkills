@@ -33,12 +33,12 @@ At the step that needs them:
    at its root, or the request uses privacy-centric terms (privacy, FOSS, F-Droid, open source,
    trackers, telemetry, data exfiltration, anti-features, reproducible builds, de-Googled,
    offline-first, or the licences of bundled data, fonts or assets). Otherwise skip it.
-8. `budget-guard` — when a step meets a regression with a known-good commit or tag, or a
+8. `bisect-and-index` — when a step meets a regression with a known-good commit or tag, or a
    search in a large repository. Skip it otherwise.
 
 `app-architect`, `frontend-design` and `privacy-first-foss` ship in the foss-app-studio plugin;
-`github-best-practices`, `improve-project` and `tdd` in dev-workflow; `observe` in
-skill-workshop; `budget-guard` in budget-guard. Where a tool namespaces skills by plugin, use the prefixed names
+`github-best-practices`, `improve-project`, `tdd` and `bisect-and-index` in dev-workflow; `observe` in
+skill-workshop. Where a tool namespaces skills by plugin, use the prefixed names
 (`dev-workflow:tdd`, `skill-workshop:observe`, and so on). If a skill isn't installed, say which
 plugin provides it and carry on with the rest.
 

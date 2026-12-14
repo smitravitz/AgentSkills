@@ -1,6 +1,6 @@
 # Always-on budget rules
 
-The part of budget-guard that saves the most: paste the block into standing instructions (an `AGENTS.md` file, `.github/copilot-instructions.md`, a project instructions file, or a tool's personal instructions). It costs about 200 words per call and no extra call to load, which matters because each model call re-sends the whole conversation.
+The part of bisect-and-index that saves the most: paste the block into standing instructions (an `AGENTS.md` file, `.github/copilot-instructions.md`, a project instructions file, or a tool's personal instructions). It costs about 200 words per call and no extra call to load, which matters because each model call re-sends the whole conversation.
 
 ```markdown
 ## Budget
