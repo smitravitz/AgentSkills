@@ -115,4 +115,4 @@ python3 scripts/ledger_check.py docs/agent-context            # stale, oversized
 python3 scripts/ledger_check.py docs/agent-context --max-tokens 2000
 ```
 
-Run from inside the project's git repository. It exits with status 1 when it finds a problem, so it can also run in CI.
+Run from inside the project's git repository. It exits with status 1 when it finds a problem, so it can also run in CI. It calls git only and costs no model tokens: to run it from a git hook, CI or at session start, and spend tokens only when it finds something stale, see `references/automation.md`.

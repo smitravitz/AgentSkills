@@ -5,7 +5,7 @@ Each plugin is versioned on its own. Format: [Keep a Changelog](https://keepacha
 ## 2026-12-14 (context-ledger)
 
 ### Added
-- budget-guard 0.2.0: `context-ledger` skill, a version-controlled folder of markdown files holding conclusions that were expensive to reach (invariants, decisions, dead ends), with `ledger_check.py` to flag stale, oversized or unindexed files. Upkeep is split so clerical steps can run on a cheaper model while new facts are decided by the strongest one.
+- budget-guard 0.2.0: `context-ledger` skill, a version-controlled folder of markdown files holding conclusions that were expensive to reach (invariants, decisions, dead ends), with `ledger_check.py` to flag stale, oversized or unindexed files. `references/automation.md` runs the check from a git hook, CI or session start at no token cost. Upkeep is split so clerical steps can run on a cheaper model while new facts are decided by the strongest one.
 
 ## 2026-12-13 (budget-guard)
 
