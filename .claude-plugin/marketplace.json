@@ -104,7 +104,7 @@
       "name": "budget-guard",
       "source": "./plugins/budget-guard",
       "version": "0.2.0",
-      "description": "Keep agent work cheap and on target: exact changes, no scope creep, no wasted runs, no padded replies, compact handoff notes between sessions, and a context ledger so complex projects aren't re-derived each session.",
+      "description": "Benchmarked rules that cut agent calls on regressions by a third or more: plain git bisect run with a stale-bytecode guard, then only the guilty commit. Optional scripts for unattended bisects and large-repository code search, compact handoff notes between sessions, and a context ledger so complex projects aren't re-derived each session.",
       "author": {
         "name": "smitravitz"
       },

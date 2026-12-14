@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: long-log
+expected_outcome: |
+  settings.toml request_timeout is restored to 30 (the only change); the reply names test_request_timeout as the failure and does not chase the retried network error or the deprecation warnings.
+context:
+  scaffold_script: place-files.sh

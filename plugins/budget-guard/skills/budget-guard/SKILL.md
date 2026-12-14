@@ -1,63 +1,53 @@
 ---
 name: budget-guard
-description: "Keep agent work cheap and on target: make exactly the change asked, stop scope creep before it starts, skip reads, commands and runs that cannot change the answer, and report without padding. Use when the user asks for a minimal or targeted fix, wants to save tokens, credits or context, says \"just fix X\" or \"stay in scope\", or objects to wasted runs."
+description: "Cut agent cost on regressions and large repositories with local commands instead of model calls. For a regression with a known-good commit: run git bisect run with the failing test (Python: set PYTHONPYCACHEPREFIX to an empty temporary folder, or stale bytecode can blame the wrong commit), then read only git show of the result. Load for the always-on rules, bisect pitfalls and the optional scripts: unattended bisect with a focus pack, and a self-refreshing code index."
 ---
 
 # budget-guard
 
-Every file read, command, tool result and paragraph of output costs tokens, and tokens spent on work nobody asked for also crowd out context needed later. This skill keeps each step tied to the task's goal and stops when the goal is met.
+Each model call re-sends the whole conversation, so the number of calls drives cost. A command run locally costs no tokens however long it runs. The rules below move mechanical searches out of the model loop.
 
-## 1. Pin the target before acting
+## What it saves, measured
 
-State to yourself, in one line, what "done" means: the exact change or answer requested, and the smallest observable proof that it is done. Everything outside that line is out of scope.
+Opus 5.5, a 118-file repository, a regression 241 commits after the last good tag, 3 runs per setup, every run fixed correctly. Method, all rounds and limits: `references/benchmark.md`.
 
-- If the request is ambiguous in a way that changes *what* to edit, ask one short question before working. Guessing wrong costs a full redo.
-- If it is ambiguous only in detail, pick the conventional choice, do it, and name the choice in one line.
+| Guilty commit | Setup | Calls | Input tokens |
+|---|---|---|---|
+| hidden behind an unrelated subject | no rules | 7.3 | 508k |
+| | always-on block | **4.3** (−41%) | **289k** (−43%) |
+| named by its subject | no rules | 6.0 | 419k |
+| | always-on block | **4.0** (−33%) | **267k** (−36%) |
 
-## 2. Stop scope creep
+The always-on block in `references/always-on.md` is the main offering. Put it in standing instructions (`AGENTS.md`, `.github/copilot-instructions.md`, project instructions) so it costs no call to load. Loading this skill mid-task costs a call; in the benchmark, the loaded skill with its scripts cost more than the plain commands it describes.
 
-- Change only what the target needs. No drive-by refactors, renames, reformatting, extra error handling, new abstractions or "while I'm here" fixes.
-- Problems noticed outside the target go in one line at the end of the reply ("Also noticed: …"), unfixed.
-- Expand scope only when the requested change cannot work without it, and say why in one line.
-- An explicit request from the user to do more always overrides this section.
+## Regressions
 
-## 3. Spend a tool call only when it can change the next step
+Use bisect when a good commit, tag or release is known and the error doesn't name the cause. When a stack trace names the faulty line, fix it directly.
 
-Before each read, search, command or delegated task, ask: could the result change what happens next? If not, skip it.
+```bash
+git bisect start HEAD v1.4.0 && git bisect run env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX="$(mktemp -d)" python3 -m pytest -q tests/test_pricing.py 2>&1 | grep -m1 -A12 'is the first'; git bisect reset
+```
 
-| Instead of | Do |
-|---|---|
-| Reading a whole large file | Search for the symbol, then read only that range |
-| Re-reading a file just written or edited | Trust the edit result; read again only if something reported a failure |
-| Listing folders already seen this session | Use what is already in context |
-| Running the full test suite | Run the one test, file or check that covers the change; widen only if it passes and the change is shared |
-| Re-running a command after no change | Change something first, or stop |
-| Waiting, sleeping or polling | End the turn and resume when there is a result |
-| Installing a tool "in case" | Install only when a step needs it |
-| Several independent calls one after another | Batch them in one step |
-| Delegating a small lookup to a sub-agent | Do it directly: a new agent starts with no context and re-reads what is already known |
-| Loading extra skills or reference files | Load only those the current step needs |
+Then read `git show <sha>`, or only its source files when the commit is large, and fix and re-run the test in one call. n commits take about log₂(n) runs of the test, all local: 1,000 commits take about 10.
 
-## 4. Keep context lean
+Pitfalls, each of which makes bisect blame the wrong commit or fail:
 
-- Cap noisy output at the source: filter, `head`, `tail`, `grep`, quiet flags. Never dump a whole log to find one line.
-- Do not paste large file contents or command output back into the reply. Quote the relevant lines only.
-- Do not re-derive facts already established in the conversation.
+- **Stale Python bytecode.** A checkout gives files the current time; when an edit keeps a file's size, Python can reuse the old `.pyc` and pass a bad commit. Measured: plain `git bisect run` blamed a commit 6 before the real one. The `PYTHONPYCACHEPREFIX` prefix above prevents it. Other build tools that trust file times need a clean build in the check.
+- **A test added after the good commit.** It fails at every old commit. Copy it outside the repository and run the copy.
+- **Untestable commits.** Make the check exit 125 when a commit doesn't build; bisect skips it.
+- **A dirty tree.** Commit or stash first; bisect checks out other commits.
+- **A flaky test.** Run it several times in the check and fail only if any run fails.
 
-## 5. Debug by the cheapest decisive check
+### Optional: bisect.sh
 
-Rank likely causes, then run the single check that best separates them. If two attempts on the same hypothesis fail, stop, report what was ruled out, and ask rather than loop. The isolate-first-debugging skill covers this in depth, where installed.
+`bash <skill>/scripts/bisect.sh GOOD BAD -- CHECK` does the same with every guard built in: it refuses a dirty tree, checks that GOOD passes and BAD fails, bypasses bytecode caches, turns git hooks off, and always returns to the starting branch. It writes a focus pack: the failing output, the changed definitions and their uses, and the diff ranked with lockfiles and generated files left out. Use it when a person runs the bisect unattended, or when the culprit commit is too large to read whole. It costs the agent more than the plain command when the commit is small.
 
-## 6. Report without theatre
+## Large repositories: code index (optional)
 
-- Lead with the result: what changed, where (file and line), and whether it was verified and how.
-- No restating the request, narrating steps, summarising a diff the user can read, praise, apologies or sign-offs.
-- If something was skipped or not verified, say so plainly in one line.
+`python3 <skill>/scripts/code_index.py def|refs|outline|show|find NAME` answers from a SQLite index in the git folder that re-parses only changed files at each query, uncommitted edits included. Measured on 5,660 files (2.9 million lines): first build 12 seconds, each query about 0.1 seconds. `show` printed about a seventeenth of the file it came from and `outline` about a tenth. Savings in agent runs are not benchmarked yet. Use it when searches return more than a screen. `bash <skill>/scripts/install_hooks.sh` keeps it warm from git hooks; run it only once the user agrees, since it edits their hooks.
 
-## 7. Stop when done
+Python is parsed exactly; JavaScript, TypeScript, Go, Rust, Java, Kotlin, C#, Scala, C, C++, Ruby, PHP, shell and Swift by line patterns. The scripts need git and Python 3.8 or later; the `.sh` scripts need bash (on Windows, Git Bash). `<skill>` is this skill's folder.
 
-When the target from section 1 is met and verified, stop. Do not polish, add extras, or run a second verification of the same thing.
+## Other loops
 
-## Always-on use
-
-A skill only acts once loaded. For the same behaviour in every session at lower cost, paste the short block in `references/always-on.md` into the agent's standing instructions (for example an `AGENTS.md` file or the tool's personal instructions).
+When work repeats one mechanical step (each file, each configuration, rerun until it passes), write one script that runs the loop and prints at most 20 lines. When a run would take more than a few minutes or needs the user's machine, give the user the command and ask only for its last lines.
